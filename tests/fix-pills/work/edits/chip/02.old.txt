@@ -1,0 +1,1 @@
+function key(g: Grp): string { return g.c + " " + swingName(g.s); }

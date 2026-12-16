@@ -1,0 +1,4 @@
+<Chip label="58°" selected={on58} onClick={() => setOn58(!on58)} color={HUE["58°"][0]} />
+              <Chip label="54°" selected={on54} onClick={() => setOn54(!on54)} color={HUE["54°"][0]} />
+              <Chip label="50°" selected={on50} onClick={() => setOn50(!on50)} color={HUE["50°"][0]} />
+              <Chip label="PW" selected={onPW} onClick={() => setOnPW(!onPW)} color={HUE["PW"][0]} />

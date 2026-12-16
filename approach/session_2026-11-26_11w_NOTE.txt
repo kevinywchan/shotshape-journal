@@ -1,0 +1,48 @@
+# First write (replaced)
+
+The first file written at approach/session_2026-11-26_11w.csv was a verified copy of the Nov 23 GOLFTEC 11w session, not a new day. Those photos (MD5 ee6258bb… / a3789ce5…) were first received 2026-11-23 14:44 America/Edmonton and re-uploaded 2026-11-26 14:31. That duplicate was replaced by the real Nov 26 transcription below. The Nov 23 session stays on the card as Nov 23, tagged GT.
+
+---- original note ----
+Nov 26 2026 re-upload of the GOLFTEC 11w (screen: 9 WOOD) Shot History photos.
+
+These two JPEGs are byte-identical to the photos first received 2026-11-23 14:44 America/Edmonton and already transcribed as chip58/session_2026-11-23_11w_golftec.csv (on the Approach card as Nov 23, tagged GT). MD5: rows 1–13 ee6258bb16d55bd5c361179225ff5557; rows 12–25 a3789ce52994ae8598995197dace5451. Re-uploaded 2026-11-26 14:31 America/Edmonton. This file is a verified copy of that transcription, not a second session. Do not add a Nov 26 11w day; that would double-count the same 25 shots.
+
+Re-verification (crops of both tables, overlap 12–13, and cursor zooms): every cell matches the Nov 23 CSV. Path and FTT are "--" on every row (recorded null). No AVG row is visible (DESELECT ALL / SHOW AVERAGE ONLY). Screen DISPERSION 167.4 / 133.0 YD is a session label only.
+
+Unreadables / kept-as-screen:
+- Row 11 back spin is under the cursor; read as 4949 (the 9 is partly covered; residual matches a 9).
+- Row 23 side spin is under the cursor; read as 416 (16 is clear; the covered first digit's residual matches a 4, not a 1).
+- Rows 5, 7, 11, 13, 17, 18: recorded total differs from carry+roll by 1 yd. Use recorded total.
+- Row 25 smash 1.49 vs 89/59 = 1.508. Kept the screen value.
+- Row 6 smash is 1.6 (one decimal on screen).
+
+Sign convention (do not flip):
+DATA-SPEC treats offline + as right, − as left. On this same GOLFTEC machine the Nov 26 8i session has positive side spin and positive offline together on 12 of 16 nonzero pairs, and Kevin's feel that 8i halves were biased right agreed with Half offline +8.67 (L=1 R=4). This 11w session itself has side spin and offline the same sign on 19 of 24 nonzero pairs, and side_deg the same sign as offline on 16 of 22. Early shots 1–13 are mostly negative (10 left / 3 right, mean −6.46); shots 14–25 are mostly positive (3 left / 8 right / 1 zero, mean +11.83). That mid-session flip is a change in the shots, not evidence of a flipped axis. Nov 20 GSPro weak-grip 11w, under the same + = right rule, still went right (Half +7.82 L=3 R=5; Full +11.14 L=0 R=6), which fits Kevin's note that he needs a really weak grip to get the 11w left — even that drill stayed right. Signs were left as photographed.
+
+Grouping (re-checked against Kevin's 140–150 carry, ending right):
+No clean Half vs Full split. Club–carry correlation is 0.87 on all 25 shots (0.90 excluding clear tops 6, 7, 9, 25). Among non-tops, carry is a continuum: the largest interior gap is 13 yd (124→137), then 9 yd (165→174), then only 6 yd (152→158) at the edge of the 140–150 window. A forced 130–155 "Half" (shots 5, 11, 12, 14, 16, 18, 20, 23) has n=8, carry 143.00 ± 5.83, offline −3.62 ± 11.90, L=5 R=2 Z=1 — not right-biased, and only 6 yd from the next Full carry. Ball-speed and club-speed gaps are similarly small (largest useful ball gap 4 mph). Keep one Full group, as already on the card.
+
+Outliers, one Full group of 25, robust z > 3.5 on carry or total, groups of 6+, one pass, never hand-drop: dropped shot 6 (carry 7, z 5.78) and shot 7 (carry 53, z 3.84). Kept n=23, carry 141.43 ± 23.71 (82–174), total 151.09 ± 16.09 (recorded totals), offline +1.43 ± 19.05, L=13 R=9 Z=1. Surviving mishits/tops, flagged not dropped: shot 2 (carry 98, z 1.94), shot 9 (104, launch 9, z 1.69), shot 25 (82, launch 13, z 2.61). Shot 24 (123, offline +31) also survived (z 1.19).
+
+# Real session (this CSV)
+
+Nov 26 2026. GOLFTEC Practice 11/26/2026 11:27 AM America/Edmonton. Club labelled 9 WOOD = 11w. 14 shots, transcribed from two far Shot History photos (rows 1–12 and rows 2–14 + AVG). Not GSPro; tag as GT. Do not merge with GSPro days. Do not merge with the Nov 23 GOLFTEC 11w session.
+
+Overlap rows 2–12 match across both photos. Screen AVG (score 104, ball 106, launch 23, back 4991, side −835, side deg −1, offline −15, carry 146, roll 5, total 151, flight 6.0, desc 46, height 27, club 77, smash 1.39) matches the mean of all 14 transcribed rows within integer rounding; offline mean is exactly −15. Path and FTT are "--" on every row (recorded null). Screen DISPERSION 76.9 / 87.2 YD is a session label only.
+
+Cursor cells, both recovered from the other photo: row 6 side deg is 1 (cursor on photo 1; clear on photo 2); row 10 side deg is −1 (cursor on photo 2; clear on photo 1). No cells left illegible.
+
+Recorded totals used for finish. Rows 5 and 12 differ from carry+roll by 1 yd; row 9 is 173+1=174 vs recorded total 172 (both photos). Row 4 smash 1.49 vs 84/57=1.474; kept the screen value.
+
+Sign convention: + = right on this machine (established from the same-day 8i session and DATA-SPEC). Today's session went left: land offline mean −15.00 ± 13.36, L=11 R=3. Only shots 4, 8 and 9 finished right (carries 114, 188, 173). That is the opposite of "11w reliably goes right" for this session; signs were not flipped.
+
+Grouping: no clean Half vs Full split; one Full group. Club–carry correlation 0.96, ball–carry 0.98. Carries are a continuum (113–188). Largest gap 13 yd (173→186), then 11 yd (142→153), then 10 yd (163→173). Kevin's half window ~140–150 ending right is not a cluster: only shot 3 sits in 140–150, and it finished 31 yd left. A 130–155 band has 5 shots, all left (mean offline −22.60). Keep one group.
+
+Outliers: robust z > 3.5 on carry or total, groups of 6+, one pass, never hand-drop. Nothing dropped (max z 1.89, shot 11). Surviving short/low-spin extremes, flagged not dropped: shot 10 (carry 113, back spin 1230, roll 34, offline −32, z 0.90) and shot 4 (carry 114, ball 84, z 0.94).
+
+Kept n=14, carry 146.29 ± 25.05 (113–188), total 151.07 ± 21.88 (recorded), offline −15.00 ± 13.36, L=11 R=3. Compared with Nov 22 / Nov 24 GSPro, the upper half of those days' raw 11w carries averages ~173 (Nov 22 173.34, Nov 24 172.79). Today's session mean 146.29 is well short of that. The six longest shots today average 170.67, near ~173, but they are not a clean separate cluster. Today's mean is closer to the Nov 23 GOLFTEC 11w Full (141.43); GOLFTEC reads short relative to GSPro.
+
+
+# Grouping (updated)
+
+Kevin decided Half = club speed under 84 mph (shots 2, 3, 4, 5, 6, 7, 10, 12, 14; n=9) and Full = 84 mph and up (shots 1, 8, 9, 11, 13; n=5). The group column in this CSV follows that split. Robust z > 3.5 ran on Half and dropped nothing (max z 1.50). Full n=5 is below the group-of-six cutoff, so the rule did not run. Shots 10 and 12 are thin strikes (smash 1.57 and 1.52, low spin) and stay in Half.

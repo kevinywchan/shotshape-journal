@@ -1,0 +1,11 @@
+Nov 26 2026. GOLFTEC simulator, Practice 11/26/2026, 8 IRON. Transcribed from two Shot History photos (rows 1-11 and rows 5-17). Not GSPro; tag as GT. Do not merge with GSPro days.
+
+Split: rows 1-11 Full, rows 12-17 Half. Kevin thought the first 11-13 were probably full and the rest half; carries make the split at 11/12 clear (Full 133-166, Half 97-116). Half target was 100-120 carry. Rows 14-15 carried 99 and 97, just under that band; the Half mean is 105.5, inside it.
+
+Outliers: robust z > 3.5 on carry or total, groups of 6+. Full n=11 and Half n=6: nothing dropped. All 17 have offline, so n_drawn = n.
+
+Recorded totals used for finish (rows 10, 11, 13 have total ≠ carry+roll by 1 yd).
+
+Every row shows an 'R' beside the shot number (not in the AVG row); treated as a status mark, not a data column. Score is the integer.
+
+Screen smash for shot 13 is '1.4' (one decimal). Shots 9, 15 and 17 have smash vs ball/club disagreements of about 0.01-0.02; values are as shown, not recomputed.

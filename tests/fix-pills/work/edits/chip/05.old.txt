@@ -1,0 +1,3 @@
+<Chip label="Short" selected={onS} replay onClick={() => { setOnS(!onS); setRun((n) => n + 1); }} />
+            <Chip label="Long" selected={onL} replay onClick={() => { setOnL(!onL); setRun((n) => n + 1); }} />
+            <Chip label="Pitch" selected={onPitch} replay onClick={() => { setOnPitch(!onPitch); setRun((n) => n + 1); }} />

@@ -1,0 +1,70 @@
+function Chip({ label, selected, onClick, accent, color, replay }: { label: string; selected?: boolean; onClick: () => void; accent?: boolean; color?: string; replay?: boolean }) {
+  const theme = useGrokTheme();
+  const [pressed, setPressed] = useState(false);
+  const [flash, setFlash] = useState(false);
+  const flashRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (flashRef.current != null) clearTimeout(flashRef.current); }, []);
+  const on = !!accent || !!selected;
+  const ink = color || theme.text.primary;
+  const fg = on ? theme.bg.base : (color || theme.text.primary);
+  const mutedFill = color ? (theme.kind === "dark" ? `${color}40` : `${color}1A`) : theme.bg.subtle;
+  const baseFill = on ? ink : mutedFill;
+  const isHex = /^#([0-9a-fA-F]{6})$/.test(ink);
+  const pressFill = on
+    ? (isHex ? shadeHex(ink, -0.2) : baseFill)
+    : (color ? (theme.kind === "dark" ? `${color}59` : shadeHex(color, 0.62)) : theme.border.default);
+  const flashFill = on
+    ? (isHex ? shadeHex(ink, 0.22) : baseFill)
+    : (color ? (theme.kind === "dark" ? `${color}73` : shadeHex(color, 0.45)) : theme.bg.elevated);
+  const bg = flash ? flashFill : (pressed ? pressFill : baseFill);
+  const stroke = on ? (isHex ? shadeHex(ink, -0.25) : ink) : (color || theme.text.secondary);
+  const release = () => setPressed(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onClick();
+        if (replay) {
+          if (flashRef.current != null) clearTimeout(flashRef.current);
+          setFlash(true);
+          flashRef.current = setTimeout(() => setFlash(false), 220);
+        }
+      }}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      aria-pressed={accent ? undefined : !!selected}
+      style={{
+        boxSizing: "border-box",
+        height: CHIP_H,
+        padding: "0 12px",
+        margin: 0,
+        borderRadius: theme.radius.full,
+        border: `2px solid ${stroke}`,
+        background: bg,
+        color: fg,
+        fontFamily: theme.font.family,
+        fontSize: theme.font.label.fontSize,
+        lineHeight: theme.font.label.lineHeight,
+        fontWeight: on ? 700 : 500,
+        cursor: "pointer",
+        display: "inline-flex",
+        flexShrink: 0,
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 4,
+        whiteSpace: "nowrap",
+        userSelect: "none",
+        transform: pressed ? "scale(0.96)" : "scale(1)",
+        transformOrigin: "center",
+        transition: "transform 80ms ease, background-color 120ms ease, box-shadow 160ms ease, color 120ms ease, border-color 120ms ease",
+        boxShadow: flash ? `0 0 0 3px ${ink}80` : "none",
+        WebkitTapHighlightColor: "transparent",
+      }}
+    >
+      {on ? <span aria-hidden="true">✓</span> : null}
+      {label}
+    </button>
+  );
+}

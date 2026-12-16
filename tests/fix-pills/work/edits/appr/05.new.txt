@@ -1,0 +1,3 @@
+{PILL_SWINGS.map((o) => (
+              <Chip key={o.cat} label={o.label} selected={eff.swings[o.cat]} disabled={!avail.swings[o.cat]} replay onClick={() => toggleSwing(o.cat)} />
+            ))}

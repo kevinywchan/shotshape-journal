@@ -1,0 +1,22 @@
+2026-11-23 session: 54° chipping (club labelled 54° on the Shot History screen). Transcribed from GSPro Shot History photos, not a machine export. 30 shots.
+
+Nov 23 was recorded on GOLFTEC's simulator, not GSPro, and isn't directly comparable to the other days.
+
+Sources (times America/Edmonton):
+- Photo 1, 11:58 AM: rows 8–20 and the on-screen AVG of shots 1–20 (carry 15 / total 23).
+- Photo 2, 12:08 PM: rows 18–30 and the on-screen AVG of shots 1–30 (carry 27 / total 34).
+- Photo 3, 11:58 AM: rows 1–12; club 54°; DISPERSION 16.9 / 18.5 YD.
+
+Split (Kevin): Short rows 1–10; Long rows 11–19; Pitch rows 20–30.
+Shot 20 is in Pitch as Kevin said. It carried 19 yd and totalled 29 yd, like a long chip.
+
+Overlapping rows 8–12 (photos 3 and 1) and 18–20 (photos 1 and 2) match at hi-res, including row 18 path 0.6. No cells left illegible. A mouse cursor sat beside row 1 side spin and between row 24 back spin and side spin; both values (452 and -738) were readable under zoom. Row 24 back spin is 5460.
+
+On-screen AVGs match the transcribed carry and total totals (1–20: 14.95 / 22.85 → 15 / 23; 1–30: 26.8 / 34.2 → 27 / 34).
+
+Outliers: robust z > 3.5 on carry or total, groups of 6+. Applied to Short (n=10), Long (n=9), and Pitch (n=11).
+- Short: dropped shot 1 (total 25 yd, robust z 5.40). Kept n=9, carry 10.33, total 17.00.
+- Long: none dropped. Kept n=9, carry 19.56, total 28.11.
+- Pitch: dropped shot 20 (carry 19 yd, robust z 3.60). Kept n=10, carry 50.50, total 56.90.
+
+Three Long shots (14, 17, 19) have on-screen total 1 yd short of carry+roll (GSPro integer rounding; checked on the photo). Card totals use mean(carry)+mean(roll), so Long total is 28.11; the mean of the on-screen total column is 27.78.

@@ -1,0 +1,18 @@
+2026-11-23 session: 11 wood on GOLFTEC's simulator (not GSPro, so it isn't directly comparable to the other days). Transcribed from GOLFTEC Shot History photos, not a machine export. 25 shots.
+
+The screen labels the club "9 WOOD"; Kevin calls it his 11w.
+
+Sources (times America/Edmonton):
+- Photo 1, 12:57 PM: rows 1–13; club labelled 9 WOOD; DISPERSION 167.4 / 133.0 YD.
+- Photo 2, 12:57 PM: rows 12–25.
+
+Overlapping rows 12–13 match at hi-res. Path and FTT show as "--" on screen and are recorded as null. No cells left illegible. A mouse cursor sat on row 11 back spin and row 23 side spin; both values (4949 and 416) were readable under zoom.
+
+Split: Kevin gave no Half/Full split. Carry, ball speed and club speed form a continuum (club–carry correlation 0.87), not two clusters, so all shots are treated as one Full group.
+
+Outliers: robust z > 3.5 on carry or total, groups of 6+. Applied to Full (n=25).
+- Dropped shot 6 (carry 7 yd, robust z 5.78) and shot 7 (carry 53 yd, robust z 3.84). Kept n=23, carry 141.43, total 151.04.
+
+Shots 2, 9 and 25 are clear mishits or tops that survived the rule (carries 98, 104 and 82). They are kept on the card.
+
+The same two photos were re-sent 2026-11-26 14:31 America/Edmonton (byte-identical). Re-verified; a copy lives at approach/session_2026-11-26_11w.csv. Not a new session. Kevin later said halves should be ~140–150 and end right; a re-check found no clean Half/Full split, so this stays one Full group. Signs were not flipped; see that NOTE for the evidence.

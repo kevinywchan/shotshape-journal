@@ -1,0 +1,10 @@
+import { open, tap, rowsShown } from "./lib.mjs";
+const { browser, page } = await open("appr_orig", "light");
+const cnt = () => page.evaluate(() => document.querySelector('svg[aria-label^="Average"]').querySelectorAll("polyline").length);
+await tap(page, "Nov 26");
+console.log("ORIGINAL Approach, Nov 26 (11w Half/Full + 8i Half/Full): rows", (await rowsShown(page)).length, "flight tracks", await cnt());
+await tap(page, "8i");
+console.log("8i off: rows", (await rowsShown(page)).join(", "), "| flight tracks drawn:", await cnt(), "(should be 2)");
+await tap(page, "Full");
+console.log("Full off too: rows", (await rowsShown(page)).join(", "), "| flight tracks drawn:", await cnt());
+await browser.close();

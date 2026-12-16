@@ -1,0 +1,2 @@
+<Chip label="11w" selected={on11} onClick={() => { setOn11(!on11); setRun((n) => n + 1); }} color={HUE["11w"][0]} />
+            <Chip label="8i" selected={on8i} onClick={() => { setOn8i(!on8i); setRun((n) => n + 1); }} color={HUE["8i"][0]} />

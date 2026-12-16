@@ -1,0 +1,3 @@
+{PILL_CLUBS.map((c) => (
+              <Chip key={c} label={c} color={HUE[c][0]} selected={eff.clubs[c]} disabled={!avail.clubs[c]} onClick={() => toggleClub(c)} />
+            ))}

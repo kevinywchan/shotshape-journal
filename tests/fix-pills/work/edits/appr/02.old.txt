@@ -1,0 +1,1 @@
+function swingName(s: string): string { return s === "H" ? "Half" : "Full"; }
