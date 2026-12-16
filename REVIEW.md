@@ -1,130 +1,148 @@
 # Review: Chipping & Pitching and Approach shot-journal cards
 
-Review-only analysis of `canvases/chipping.tsx` and `canvases/approach.tsx` against `docs/PRD.md`, `docs/DATA-SPEC.md`, `docs/DESIGN-SPEC.md`, the session CSVs, and the fixtures. No card code was changed. Swing/technique coaching is out of scope here.
+Review-only analysis of `canvases/chipping.tsx` and `canvases/approach.tsx` against `docs/PRD.md`, `docs/DATA-SPEC.md`, `docs/DESIGN-SPEC.md`, the session CSVs and the fixtures. No card code was changed. Swing/technique coaching is out of scope. GSPro club codes: LW = 58°, H3 = 11w, DR = driver, W3 = 3-wood, I8 = 8-iron.
 
 ## Test results
 
-| Check | Result |
-|---|---|
-| `python3 docs/fixtures/verify.py` | `all fixtures pass` (exit 0) |
-| Pill harness, chip card (`node suite.mjs chip fixed`, light + dark) | **11,520 checks, 0 failures** |
-| Pill harness, approach card (`node suite.mjs appr fixed`, light + dark) | **6,564 checks, 0 failures** |
+- `python3 docs/fixtures/verify.py` → **`all fixtures pass`** (exit 0). Note that verify.py checks the *CSVs* against the fixtures; it does not read the canvas constants (see E10).
+- Pill harness (`tests/fix-pills/work`): ran on this machine with Node 22 and Chrome at `/usr/bin/google-chrome` after `npm install` and `build.sh chip.fixed.tsx chip_fixed` / `build.sh appr.fixed.tsx appr_fixed`. No path changes were needed for `build.sh`, `suite.mjs` or `lib.mjs`; only `shots.mjs`/`dbg*.mjs` (screenshot/debug helpers, not needed here) keep stale `/workspace/shotshape/...` paths. `chip.fixed.tsx` and `appr.fixed.tsx` are byte-identical to `canvases/chipping.tsx` and `canvases/approach.tsx`, so the harness tested exactly the live sources.
+  - `node suite.mjs chip fixed` (light + dark): **11,520 checks, 0 failures** (exit 0)
+  - `node suite.mjs appr fixed` (light + dark): **6,564 checks, 0 failures** (exit 0)
+- Extra check run for this review: the embedded canvas constants (`DATA`, `SHOTS`, nested `shots`) were extracted and recomputed/compared against `docs/fixtures/chip_groups.json` and `expected.json` (tolerance 0.01). Results are cited below: chip `DATA` (used by flight + trend) disagrees with the live table on 8 groups; chip `SHOTS` (used by the table) disagrees with the fixtures on the Nov 19 totals plus several SDs; the approach card disagrees on exactly one value (Nov 23 11w total, 151.04 vs 151.09, already listed in DATA-SPEC §9.1). Seven approach shots were found with zero-length roll vectors that produce NaN geometry (A2).
 
-Harness notes: `tests/fix-pills/work/chip.fixed.tsx` and `appr.fixed.tsx` are byte-identical to `canvases/chipping.tsx` and `canvases/approach.tsx`, so the suite ran against the live source (built with `build.sh chip.fixed.tsx chip_fixed` / `build.sh appr.fixed.tsx appr_fixed` after `npm install`). No path adjustments were needed for `build.sh`, `suite.mjs` or `lib.mjs` (relative paths; `/usr/bin/google-chrome` exists here). `baseline.mjs` / `dbg*.mjs` keep absolute paths from the original machine and were not needed.
+## Priority list (impact ÷ effort)
 
-I also ran an independent data cross-check (recomputing group stats from the embedded shots and comparing against the embedded precomputed `DATA` and against `docs/fixtures/chip_groups.json`); its findings are folded into A1–A3 below.
+| # | Finding | Area | Impact | Effort |
+|---|---|---|---|---|
+| 1 | Trend charts are illegible at 390 px (≈4 px text) | UX | High | Low |
+| 2 | Flight + trend still read stale precomputed `DATA`; table reads shots (two data paths, PRD acceptance violated) | Bug | High | Medium |
+| 3 | Approach `Off ± SD` — the PRD's headline comparison — is off-screen at 390 px until you scroll 8 columns | UX | High | Low |
+| 4 | `ZoomPad` sets `touchAction: "none"` even at 1× zoom, so page scrolls that start on the flight view do nothing | UX | High | Trivial |
+| 5 | `buildTrack` divides by zero for zero-roll shots → NaN polyline coords on 7 real GOLFTEC shots | Bug | Medium | Trivial |
+| 6 | Cross-day Trend is filtered by the *selected day's* pill availability, and its lines join GSPro and GOLFTEC days with no GT marking | Bug/UX | Medium | Low |
+| 7 | Chip table lacks `n` and `Off ± SD`; approach table lacks carry SD | Insight | Medium | Low |
+| 8 | Whole-app re-render at 60 fps during flight animation; tracks rebuilt every frame | Perf | Medium | Medium |
+| 9 | No test compares the canvas constants to the fixtures (would have caught #2) | Testing | Medium | Low |
+| 10 | ~70 % of code duplicated across canvases; ~148 KB embedded data per card | Code health | High (maintenance) | High |
 
----
-
-## Ranked findings (impact vs effort)
-
-### Priority 1 — bugs and correctness (a)
-
-**A1. The two data paths of DATA-SPEC §9.1 are still live; 9 groups disagree on screen.**
-The table and open patterns compute live from the embedded shots (`patOf`, `canvases/chipping.tsx:92`, `canvases/approach.tsx:95`), but the flight Averages tracks and ovals read the precomputed `DATA` (`canvases/chipping.tsx:583–584, 560–562`; `canvases/approach.tsx:547–549, 566–568`), and both trends read `DATA` too (`canvases/chipping.tsx:760`; `canvases/approach.tsx:750–751`). Recomputing from the embedded shots shows the divergence is real today:
-
-- chip card, 8 groups differ: Nov 19 58° S flight/trend carry 10.14 / total 16.57 vs table 10.33 / 16.67; Nov 23 54° L flight finish 28.11 vs table 27.78; all six Nov 19 groups carry a stale SD (e.g. 58° L 2.83 vs 2.96); Nov 20 54° ¾ total off by 0.02.
-- approach card, 1 group differs: Nov 23 11w F total 151.04 vs 151.09.
-
-This violates PRD §8 ("every mean, SD, oval and ratio … comes from the same drawn-shot set"). Fix: one derivation from the drawn shots (compute group stats, ovals and trend values from `SHOTS`/`g.shots` at module init) and delete the per-group stat fields from `DATA`. Overlaps with D2. **Impact: high (numbers on screen disagree with each other). Effort: medium.**
-
-**A2. Nov 19 card totals still use carry + roll; the card fails its own acceptance criterion against the fixtures.**
-The embedded Nov 19 `SHOTS` have `t = carry + roll` instead of the recorded total (DATA-SPEC §9.2). Cross-checking the table numbers against `docs/fixtures/chip_groups.json` shows 6 Nov 19 groups out of tolerance, e.g. 58° Short total 16.67 vs fixture 16.50 (±0.52 vs 0.55), 50° Long 39.71 vs 39.43, PW Long 44.60 vs 45.00. PRD §8 requires the card to match `chip_groups.json` to 0.01; it currently doesn't for Nov 19. PRD §7 Q2 is the open question — but the fixtures and the acceptance criterion already encode "recorded totals", so either regenerate the Nov 19 shots or get Q2 formally answered and change the fixtures. **Impact: high (acceptance criterion failing). Effort: low once Q2 is decided.**
-
-**A3. NaN track coordinates for zero-roll shots on the Approach card (All shots mode).**
-`buildTrack` divides by the roll length: `ux = vx / len` (`canvases/approach.tsx:172`; same formula `canvases/chipping.tsx:201`). Seven approach shots have carry == total and offline == finish lateral, so `len == 0` → `ux`/`uz` are NaN and every hop and roll point of the track is NaN (verified by simulation): Nov 23 11w F shots 17 and 19, Nov 26 11w H shots 1 and 6, Nov 26 11w F shots 1, 2 and 5. Selecting Nov 23 or Nov 26 with All shots produces polylines whose later points are `NaN`, so those shots' roll segments and head markers render broken/missing. No chip shot currently triggers it, but the chip card shares the formula. Fix: guard `len === 0` (skip hops/roll; land == finish). **Impact: medium (visible glitch on 2 days). Effort: trivial.**
-
-**A4. Trend lines join GSPro and GOLFTEC sessions as if comparable, with no GT marking.**
-DATA-SPEC §2: never merge GOLFTEC and GSPro; GT rows get a tag; roll/ratio not comparable across sources. The tables honour this, but both trends draw one continuous line per club × swing across all days regardless of source (`canvases/chipping.tsx:787–810`; `canvases/approach.tsx:779–801`): e.g. 54° series connect Nov 20 GSPro to Nov 23 GOLFTEC; 8i/11w series connect GSPro and GOLFTEC days. The spec doesn't explicitly address the trend, but the drawn line implies exactly the comparison the spec forbids. Suggest: break the line at source changes or mark GT days (hollow dot / "GT" tick), and say so in Notes. **Impact: medium (misleading read). Effort: low.**
-
-**A5. `verify.py` skips the §5 drawn-set rule for Approach groups.**
-The chip section excludes shots with no offline from every statistic (`docs/fixtures/verify.py:46`), but the approach section computes carry/total/offline over `kept` without that filter and would crash (`st.mean` over a `None`) if a GOLFTEC row ever lacked `offline_yd` (`docs/fixtures/verify.py:94–102`). It passes today only because every approach row has an offline. Latent harness bug + a DATA-SPEC §5 vs harness mismatch. **Impact: low today, medium for future sessions. Effort: trivial.**
-
-**A6. Smaller correctness notes.**
-- Approach flight `aria-label` is stale: "Average 11 wood flights, down the line" though 8i is drawn too (`canvases/approach.tsx:558`); also both labels still say "Average…" in All shots mode (`canvases/chipping.tsx:572`).
-- Approach table column order deviates from DESIGN-SPEC §3: code renders Launch · Spin · Side rpm (`canvases/approach.tsx:681`), spec says Launch · Side rpm · Spin. Pick one, fix the other.
-- Day/pill state transitions verified clean: day switch resets pills to that day's availability and remounts the table so open patterns collapse (`canvases/chipping.tsx:949`, `canvases/approach.tsx:935` via `key={String(day)}`); the 16,000+ harness checks above exercised exactly this and found nothing. Zoom state intentionally survives day switches; worth a deliberate decision whether it should reset.
-
-### Priority 2 — phone UX at 390 px (b)
-
-**B1. The Trend charts are illegible at 390 px.**
-The chip trend is one SVG with a 1280-unit viewBox (`canvases/chipping.tsx:749`) rendered at ~358 CSS px, so its 14 px axis and series labels (`canvases/chipping.tsx:792, 795, 808–809`) render at ~3.9 px — confirmed by `screenshots/chip_after_nov20_all_on_light.png`, where the trend text is unreadable. The approach card is worse: two 600-unit panels side by side in `Grid columns={2}` (`canvases/approach.tsx:938, 745`), ~175 px each, so 12–14 px text renders at ~4 px. Fix: stack the approach panels vertically at narrow widths, and either shrink the trend viewBox (e.g. 390–420 units wide) or scale fonts by viewBox/width so labels land at ≥11 CSS px. **Impact: high (a whole section is decorative on the target device). Effort: low–medium.**
-
-**B2. The flight view swallows page scrolling.**
-`ZoomPad` sets `touchAction: "none"` unconditionally (`canvases/chipping.tsx:509`; `canvases/approach.tsx:497`). The flight sits near the top of the card at ~390×207 px; a thumb swipe that starts on it pans/zooms nothing (zoom is 1×) and the page doesn't scroll. Use `touchAction: view.z > 1 ? "none" : "pan-y"` so vertical swipes scroll the page until the user actually pinches. **Impact: high (everyday scroll friction). Effort: trivial.**
-
-**B3. No at-a-glance summary; the headline numbers live below an animation.**
-Opening the card shows pills + a ~4–6 s flight animation; the numbers a golfer wants first (per group: carry/total ± SD, n) need a scroll to the table, and every pill tap replays the animation before the eye settles (`canvases/chipping.tsx:938–947`). Suggest a compact summary strip above the flight (one line per visible group: "58° Short 10→17 ±1, n 10"), or make the table the first section on mobile. Related: honour `prefers-reduced-motion` by jumping to the finished frame. **Impact: high for the "review a session at a glance" goal. Effort: medium.**
-
-**B4. The chip table hides group size and lateral bias.**
-Chip columns are chevron · Club · Swing · Peak · Land · Total · Ratio (`canvases/chipping.tsx:697`); unlike the approach card there is no `n` and nothing lateral (no Off/L-R), although every GSPro chip shot has `Offline`. You can't tell a 6-shot group from a 12-shot group, or a leftward drift, without opening the pattern. `n` fits as a narrow column (or stacked under Swing); offline mean ± SD could live in the expanded lane header instead of a column if width is tight. **Impact: medium–high. Effort: low.**
-
-**B5. Smaller 390 px notes.**
-- Pills are 32 px tall (`canvases/chipping.tsx:279`), under the ~44 px comfortable tap size; the 8 px gaps mostly compensate, but bumping to 36–40 px tall costs little.
-- Approach trend labels can collide: only a fixed ±8/12 px nudge separates them (`canvases/approach.tsx:800`), while the chip trend has real collision avoidance (`canvases/chipping.tsx:784`). Port the chip logic over.
-- In-table date tags in All are 10 px (`canvases/chipping.tsx:732`) — small but acceptable; fine to leave.
-
-### Priority 3 — data and insight gaps (c)
-
-**C1. The GOLFTEC CSVs carry per-shot `score`, `path_deg`, `ftp_deg` and `flight_s` that no card surfaces.**
-See `approach/session_2026-11-26_8i.csv` header. The Notes already hand-quote "path in the −2 to +2 fade window: 9 of 17" (Nov 30) — that number is computed offline and pasted as text. Surfacing a per-group "in-window x/n" count (and/or mean path ± SD) as a table column or lane annotation would put the data he's actually tracking on the card, without coaching. GOLFTEC `score` (65, 74, …) is a free quality metric per shot — mean/best score per group is one more column or a Notes line. **Impact: medium–high. Effort: low (data already transcribed).**
-
-**C2. The trend is filtered by the currently selected day's pills, hiding history.**
-`show` uses the live effective pills (`canvases/chipping.tsx:861`; `canvases/approach.tsx:750`), and the default day is the newest. On Dec 8 (chip default) only 58° S/L exist, so the trend shows just those two series and silently drops all 54°/50°/PW history; on Nov 30 (approach) the 11w series vanish. A golfer asking "how is my 54° trending" has to know to tap All first. Options: drive the trend from club pills only (ignore the day), or add a "all groups" toggle on the trend. The specs don't define this interaction — worth adding to the PRD when decided. **Impact: medium. Effort: low.**
-
-**C3. Dropped shots are invisible except as Notes prose.**
-DATA-SPEC §4 requires every drop recorded with row/field/z, and `with_dropped` stats kept, but the card shows kept shots only. Ghosting dropped shots in the open pattern (hollow grey marker + row number) in All-shots mode would show *why* a group's numbers look the way they do, at near-zero reading cost. **Impact: medium. Effort: medium (the dropped shots aren't in the embedded data today — needs regeneration).**
-
-**C4. No session-over-session deltas, and chip trend is carry-only.**
-The approach trend has Carry and Offline ±1 SD panels; the chip trend is mean carry only — no SD whiskers, no Total or Ratio view, nothing about dispersion trending tighter or looser. Even simpler: a small delta in the table against the previous session of the same group ("22 ±2, prev 21 ±3"). Staleness is also hidden: in All, the 50°/PW rows are from Nov 19 and only a tiny date tag says so; an "N days ago" hint would help plan practice. **Impact: medium. Effort: medium.**
-
-### Priority 4 — code health (d)
-
-**D1. ~75 % of the component code is duplicated between the two canvases, and it has already drifted.**
-716 of the chip card's 960 non-data lines are byte-identical to lines in the approach card (`Chip`, `ZoomPad`, `patOf`/`cov2s`, the projection and track builders, `RowChevron`, `Swatch`, the day-row autoscroll, the RAF loop). The pill fix had to be applied twice; drift is visible (trend label collision logic exists only in the chip card, `hopsForShot` only in approach, `markStroke` land marker only in chip). Since canvases must stay single-file, generate both from one template + per-card config (there is precedent in the repo: `tests/fix-pills/work/build_edits.py` and `chip58`'s pack scripts), or at least keep a shared source of truth and a diff check. **Impact: high for maintenance. Effort: medium.**
-
-**D2. The embedded data dwarfs the code and bakes in the second data path.**
-`chipping.tsx` is 143 KB, of which 97 KB is two lines (line 7 `DATA` 18 KB, line 10 `SHOTS` 79 KB); `approach.tsx` line 8 `DATA` is 52 KB. Most of the bulk is precomputed 36-point flight paths (`p`/`path`) and hop arrays per shot *and* per group. DATA-SPEC §8's flight model is deterministic from (carry, peak, spin); computing paths at module init would cut the files by well over half, and deriving group stats from shots at init (A1) removes the duplicated per-group stat fields entirely. Smaller files also load and publish faster on the canvas host. **Impact: medium–high. Effort: medium (port the §8 solver into the canvas, verify against current paths).**
-
-**D3. The animation re-renders the whole page and rebuilds every track ~60 times a second.**
-`setT` lives in `App`, so every RAF tick re-renders the full tree — table (with `patOf` per row), trend, notes — for the entire 4–6 s animation (`canvases/chipping.tsx:877–887`; `canvases/approach.tsx:870–880`). Inside `FlightView`, `makeProj` + `buildTrack`/`buildShotTrack` run on every render for every track (`canvases/chipping.tsx:554–562`; `canvases/approach.tsx:547–549`) — in All-shots/All-days that is ~30+ tracks × ~70 points rebuilt per frame; `maxT` builds them all once more (`canvases/chipping.tsx:865–875`; `canvases/approach.tsx:857–867`). Memoize tracks on `[rows, allShots, day]`, move `t` into a child that only re-renders the SVG, or reveal the polylines with CSS `stroke-dashoffset` animation and drop per-frame state entirely. **Impact: medium–high on a phone (jank + battery). Effort: medium.**
-
-**D4. Accessibility gaps.**
-- No `prefers-reduced-motion` handling; the flight always animates and replays on every pill tap.
-- Stale/incomplete SVG labels (A6); charts expose no values to AT (the table mostly covers it — fine if the table stays the canonical surface).
-- The tables are div grids: rows have `role="button"`, `aria-expanded` and keyboard handlers (good — `canvases/chipping.tsx:716–721`), but there are no `table`/`row`/`columnheader` semantics, so a screen reader can't associate a cell with its header. Consider `role="table"` etc. on the grid divs.
-- Disabled pills drop `aria-pressed` entirely (`canvases/chipping.tsx:319`): state becomes invisible to AT; keep `aria-pressed` and add `aria-disabled` (already present).
-- Colour pairs (58° red vs 54° teal etc.) are supplemented by dash patterns — good; keep that rule when adding series.
-
-**D5. DESIGN-SPEC §2's "not yet compliant" list is still not compliant.**
-`LW = 2` tracers/swatches/trend lines (`canvases/chipping.tsx:100`; `canvases/approach.tsx:51`), flight land marker r 4.5 with a 1.2 px `markStroke` (= white in light theme, `canvases/chipping.tsx:597`), finish marker r 5.5 with a 2 px stroke (`canvases/chipping.tsx:598`; `canvases/approach.tsx:582`), trend dots r 4 (`canvases/chipping.tsx:808`; `canvases/approach.tsx:799`). The spec explicitly asks to bring these to width 1 / no outline **or get Kevin's call** — still pending; the pattern lanes themselves comply.
-
-### Priority 5 — spec gaps and contradictions (e)
-
-(PRD §7 Q1 — the Nov 20 54° ¾ group under the Pitch pill — and Q2 — Nov 19 recorded totals — are Kevin's open questions; both are reflected above as A2 and the `swingCat` mapping at `canvases/chipping.tsx:119`, not treated as bugs.)
-
-- **E1. The pill specs predate the pill fixes.** DESIGN-SPEC §3 says unselected = tinted fill (`${color}1A`/`40`) + coloured border; the code's unselected pill is transparent with a muted outline, and *disabled* (dashed outline, non-interactive) is a third state the specs don't have (`canvases/chipping.tsx:299–312`). PRD §4.2 "on a day that only has one club, that club starts on and the other starts off" is now "the other is disabled". The README acknowledges the docs are stale — fold the fixed semantics (on / off / disabled, layout-stable check reservation) back into DESIGN-SPEC/PRD so the next port doesn't resurrect the old behaviour.
-- **E2. PRD §7 Q3 is answered in code but open in the specs.** Pitch/½/¾ rows now respect the club filter (`canvases/chipping.tsx:131–132`); PRD §7.3 and DATA-SPEC §9.7 still describe the old bypass. Mark it resolved.
-- **E3. PRD §4.5 vs DESIGN-SPEC §3 approach column sets disagree.** PRD omits Ball (mph), Launch and Side rpm, which DESIGN-SPEC and the code include; and the code's Spin/Side-rpm order matches neither spec exactly (A6). Reconcile the three.
-- **E4. PRD §4.6 "Five day ticks (Nov 20–26)"** is stale: both trends now span 8–9 days (`canvases/chipping.tsx:29`, `canvases/approach.tsx:29`).
-- **E5. PRD §7 Q4 ("no titles") is still unresolved in code:** page titles, Stats/Trend/Notes headings and the approach panel titles "Carry"/"Offline" all render (`canvases/approach.tsx:771, 933–942`; `canvases/chipping.tsx:949–952`).
-- **E6. DATA-SPEC's header overclaims the harness.** It says `verify.py` "implements §4–§6", but the approach section skips the §5 offline/drawn-set rule (A5). Either fix the harness or scope the claim.
-- **E7. DESIGN-SPEC §4 lane height ambiguity** (150 viewBox units ≈ 135–140 CSS px at 390) is still flagged "ask Kevin" and still undecided; the code renders proportional height.
-- **E8. PRD §8 acceptance checklist is currently unverifiable as written** for the Nov 19 rows (A2) and the §9.1 single-derivation item (A1) — i.e. two checklist boxes cannot be ticked today.
+Open questions for Kevin (not counted as bugs): PRD §7 Q1 (54° ¾ under the Pitch pill) and Q2 (Nov 19 recorded totals — the canvas currently shows the carry+roll values), plus the DESIGN-SPEC §2 width-1 rule and PRD §7 Q4 "no titles".
 
 ---
 
-## Top 10 improvements, priority order
+## (a) Bugs and correctness risks
 
-1. **Single data derivation from the drawn shots (A1)** — 9 groups show different numbers in flight/trend vs table today; this is the spec's own #1 contradiction.
-2. **Make the Trend sections readable at 390 px (B1)** — an entire section renders ~4 px text on the target device (screenshot-confirmed).
-3. **Guard zero-length roll in `buildTrack` (A3)** — seven real shots produce NaN track geometry on Nov 23/26 All-shots; one-line fix.
-4. **Let the page scroll over the flight view when unzoomed (B2)** — `touchAction:"none"` traps every swipe that starts on the hero element; one-line fix.
-5. **Stop rebuilding tracks and re-rendering the page per animation frame (D3)** — memoize tracks and isolate `t`; the biggest phone-feel win per line changed.
-6. **Resolve Nov 19 recorded totals (A2 / PRD §7 Q2)** — the card currently fails its acceptance criterion against the fixtures; decision needed, then a small data regen.
-7. **Break or mark GOLFTEC days in the trends (A4)** — the connected line implies the exact GSPro↔GOLFTEC comparison DATA-SPEC forbids.
-8. **Add `n` (and lateral info) to the chip table (B4)** — group size and bias are invisible without opening patterns; the approach card already proves the pattern.
-9. **Surface GOLFTEC `score` and path-in-window on the approach card (C1)** — already-transcribed data that the Notes quote as prose; cheap new insight.
-10. **Generate both canvases from one template (D1)** — 716/960 duplicated lines and visible drift; every future fix currently costs double.
+### A1. Two data paths: flight Averages + trend read stale `DATA`; table + patterns read shots — HIGH
+DATA-SPEC §9.1 flagged this on 2026-11-26 and it is still true. The table and pattern lanes derive stats live from the drawn shots (`patOf(shotsFor(...))`, `canvases/chipping.tsx:712`; `patOf(g.shots, g)`, `canvases/approach.tsx:698`), but:
+- flight Averages tracks are built from precomputed `g.carry/total/ll/sl` (`canvases/chipping.tsx:596-599`, `canvases/approach.tsx:581-582`),
+- flight ovals from precomputed `g.lo/g.so` (`canvases/chipping.tsx:583-584`, `canvases/approach.tsx:567-568`),
+- the trend from precomputed `g.carry` / `g.csd` / `g.ll` / `g.osd` (`canvases/chipping.tsx:760`, `canvases/approach.tsx:750-751`).
 
-Also recommended but below the cut: at-a-glance summary strip (B3), trend-vs-day-pill decoupling (C2), ghosting dropped shots (C3), shrinking the embedded data via runtime flight solving (D2), the spec refresh batch (E1–E8), and the `verify.py` approach-section fix (A5).
+Recomputing from the embedded shots shows 8 chip groups and 1 approach group disagree on screen today: **Nov 19 58° Short carry 10.14 vs 10.33** (the precomputed value still includes row 14, which has no Offline — a direct DATA-SPEC §5 violation: "excluded from every statistic"), all Nov 19 totals (carry+roll instead of recorded) and SDs (e.g. 58° L 2.83 vs 2.96), **Nov 23 54° Long total 28.11 vs 27.78** (carry+roll, §9.3), Nov 20 54° ¾ total off by 0.02, and Nov 23 11w total 151.04 vs 151.09. So the flight lands the Nov 19 58° Short track at a different spot from the one the table reports, and the chip trend plots 10.14 while the table says 10.33. Fix: derive everything (track endpoints, ovals, trend points) from the same drawn-shot set, and keep only visual-model fields (`path`, `hops`, `peak`) precomputed. This is PRD acceptance item 8 ("Every mean, SD, oval and ratio … comes from the same drawn-shot set").
+
+Related: the table rows themselves mix sources — chip `Peak` is `g.peak` (`canvases/chipping.tsx:734`), and approach `Club/Ball/Smash/Launch/Spin/Side rpm/Peak/Desc` are precomputed (`canvases/approach.tsx:724-731`) while `n/Carry/Total/Off` in the same row come from the shots. For Nov 19 58° Short, the row's Peak is a 7-shot mean sitting next to 6-shot stats.
+
+### A2. Divide-by-zero → NaN track coordinates for zero-roll shots — MEDIUM, trivial fix
+`buildTrack` computes `len = hypot(sl − ll, total − carry)` then `ux = vx / len` (`canvases/approach.tsx:170-172`, same code `canvases/chipping.tsx:199-201`). GOLFTEC transcriptions are integer-rounded, so a shot can have `total == carry` and `sl == offline`, making `len = 0` and `ux/uz = NaN`. Seven real approach shots hit this (Nov 23 11w shots 17 and 19, e.g. 165 carry / 165 total; two Nov 26 11w Half and three Nov 26 11w Full shots, e.g. 188/188) — verified by simulating the track math: every hop and roll point of those tracks is `NaN`. In All-shots mode on Nov 23 or Nov 26 the polyline `points` attribute contains `NaN,NaN`, so the SVG line stops rendering at landing and the moving head dot disappears. No chip shot currently triggers it, but the chip card shares the formula. Guard `len < 1e-9 → ux = uz = 0` (or skip the hop/roll phase; land == finish).
+
+### A3. Nov 19 `SHOTS` totals are carry + roll, not recorded totals — pending PRD §7 Q2
+The chip table shows 58° Short total 16.67; the recorded-total rule gives 16.50 (`docs/fixtures/chip_groups.json` first group, `expected.json` `chip_nov19_58_short` marked CONFLICT). Same for 50° S (21.40 vs 21.20), 50° L (39.71 vs 39.43), PW S (24.25 vs 24.50), PW L (44.60 vs 45.00) — confirmed by direct comparison of the extracted `SHOTS` constant (`canvases/chipping.tsx:10`). PRD §8 requires the card to match `chip_groups.json` to 0.01; it currently doesn't for Nov 19. This is PRD §7 Q2, an open question for Kevin — but the fixtures and the acceptance criterion already encode "recorded totals", so either regenerate the Nov 19 shots with recorded `total_yd` once he confirms, or change the fixtures.
+
+### A4. Cross-day Trend is filtered through the selected day's availability, and mixes sources without marking — MEDIUM
+`show = (g) => passes(g, eff)` and `eff = pills ∧ pillsFor(day)` (`canvases/chipping.tsx:826-827,861`, `canvases/approach.tsx:817-818,852`). Select Dec 8 on the chip card (no pitches that day) and every Pitch series vanishes from the all-days trend; select Dec 6 on the approach card and the trend collapses to 11w Half only, even though the chart's x-axis still spans all eight days. The trend is a cross-day view, so filtering it by one day's availability reads as data loss. Suggest filtering the trend by the user's club/swing *intent* (`pills`) only, or giving it all-days availability (`pillsFor("all")`).
+
+Separately, the trend lines join GSPro and GOLFTEC sessions as one continuous series with no GT marking (`canvases/chipping.tsx:787-810`; `canvases/approach.tsx:779-801`): the 54° series connects Nov 20 GSPro to Nov 23 GOLFTEC, and the 8i/11w series connect GSPro and GOLFTEC days. DATA-SPEC §2 says the sources are never comparable and GT rows get a tag — the tables honour this, but the drawn trend line implies exactly the comparison the spec forbids. Suggest breaking the line at source changes or marking GT days (hollow dot / "GT" tick).
+
+### A5. Chip pattern lane clips shots past `xmax` in All-shots mode — MEDIUM
+`xmax` comes from the visible groups' *mean* totals (`canvases/chipping.tsx:700`), but in All-shots mode individual shots exceed it and are silently drawn outside the viewBox: Nov 20 54° ¾ shot at total 84.77 vs xmax 80 (also clipped in the All view), Nov 22 58° Pitch shots at 62.2 and 61.87 vs xmax 60 (verified against the embedded shots). The lateral scale already accounts for every shot (`canvases/chipping.tsx:646-649`); the distance scale should too when `allShots` is on. The approach card is safe only because its xmax is a fixed 225 (`canvases/approach.tsx:684`).
+
+### A6. Table SDs drift up to 0.13 from the fixtures because shots are quantized to 0.1 yd — LOW
+Chip `SHOTS` store `c`/`t` at 1 dp, so table SDs computed from them miss the 0.01 acceptance tolerance: Nov 19 PW Long ±2.70 vs fixture 2.35, 58° Long ±2.96 vs 2.83, 50° Short ±3.91 vs 3.83 (display rounds to whole yards, so today this is invisible — but PRD acceptance item 8 says "to 0.01 before rounding"). Store 2 dp or pack the SD alongside.
+
+### A7. State when switching days/pills — mostly correct, two nits
+The pill model (user intent ∧ availability, `effPills`, `canvases/chipping.tsx:126-132`) is sound; day switches reset pills per PRD §5, open rows reset via `key={String(day)}` (`canvases/chipping.tsx:949`, `canvases/approach.tsx:935`), and the club filter now applies to Pitch/½/¾ rows (`passes`, `canvases/chipping.tsx:132` — PRD §7 Q3 is fixed in code but still "open" in the PRD). The 18,000+ harness checks above exercised exactly these transitions, including a 60-step random tap storm per theme, and found nothing. Nits: (1) `ZoomPad` zoom/pan survives day and pill switches, so after zooming into Dec 8 chips and tapping Nov 23 you're panned into an unrelated corner — reset zoom on day change (`canvases/chipping.tsx:389-416`); (2) with every pill off the card shows an empty flight, a header-only table and an empty trend with no "nothing selected" hint (`canvases/chipping.tsx:862-864`).
+
+### A8. `verify.py` skips the §5 drawn-set rule for Approach groups — LOW today, latent crash
+The chip section excludes shots with no offline from every statistic (`docs/fixtures/verify.py:46`), but the approach section computes carry/total/offline over `kept` without that filter and would crash (`st.mean` over a list containing `None`) if a GOLFTEC row ever lacked `offline_yd` (`docs/fixtures/verify.py:94-102`). It passes today only because every approach row has an offline value. Also a DATA-SPEC header overclaim: it says verify.py "implements §4–§6", but §5's drawn-set rule is only implemented for chips.
+
+## (b) UX on a phone at 390 px
+
+### B1. Trend charts are illegible — HIGH, the single biggest phone-UX problem
+- Chip `TrendView` draws in a 1280 × 280 viewBox (`canvases/chipping.tsx:749`) rendered at `width 100%`; at 390 px that is a 0.30× scale, so its 14 px labels (`canvases/chipping.tsx:792,795,808-809`) render at ~4.3 px — confirmed in `screenshots/chip_after_nov20_all_on_light.png`, where the trend text is unreadable.
+- The approach card is worse: two 600 × 260 panels sit side by side in `Grid columns={2}` (`canvases/approach.tsx:745,938`), ~190 px each — visible in `screenshots/appr_after_nov26_all_on_light.png`, where "Carry"/"Offline" are unreadable specks.
+
+Fix: a mobile-first viewBox (≈390 wide like the pattern lanes), stack the approach panels vertically at narrow widths, and size fonts for the rendered scale. This also touches PRD §7 Q4 (whether panel titles should exist at all).
+
+### B2. The headline comparison is hidden behind horizontal scroll — HIGH
+PRD §1 says the card exists to answer "is Full more accurate than Half", and the design puts 8i Half/Full `Off` in one column for that purpose — but at 390 px the visible columns end around `Club` (see `screenshots/appr_after_nov26_all_on_light.png`); `Off` and `L/R` are the 14th and 15th of 15 columns (`canvases/approach.tsx:677,681`), ~500 px off-screen. Either move `Off ± SD` and `L/R` directly after `Total`, or add a one-line per-group summary strip (carry · total · off) above the table so the at-a-glance answer never needs a scroll. There is also no affordance (fade/shadow) hinting that the table scrolls sideways.
+
+### B3. The flight view swallows page scrolling — HIGH, trivial fix
+`ZoomPad` sets `touchAction: "none"` unconditionally (`canvases/chipping.tsx:509`; `canvases/approach.tsx:497`). The flight sits near the top of the card at ~390 × 207 px; a thumb swipe that starts on it pans/zooms nothing (zoom is still 1×) and the page doesn't scroll either — an everyday scroll trap on the hero element. Use `touchAction: view.z > 1 ? "none" : "pan-y"` so vertical swipes scroll the page until the user actually pinches or zooms. (The wheel handler similarly `preventDefault`s desktop scrolling over the flight; intended for zoom, but worth a ctrl-only gate.)
+
+### B4. Tap targets and scroll affordances — MEDIUM
+Pills are 32 px tall (`CHIP_H`, `canvases/chipping.tsx:279`, `canvases/approach.tsx:267`), below the ~44 px comfortable touch size; with 8 px gaps mis-taps between date pills are easy. Consider 40–44 px height (or extra invisible hit padding). The date row hides its scrollbar by design; an edge fade would hint at more days. Chip table rows are 40 px (`canvases/chipping.tsx:102`) — fine; approach rows 44 px — fine.
+
+### B5. What a golfer wants at a glance — MEDIUM
+After a session the first questions are "how far, how tight, how many good ones". Today carry/total are a scroll below a 4–8 s animation that replays on every pill tap; dispersion needs a row-tap per group (pattern lane) or an 8-column scroll (`Off`). The chip table answers "how far" and "roll ratio" but not "how tight sideways" (see C2). One compact line under the day pills — e.g. "58° S 11±1 · L 22±3 · P 50±5 yd" — would make the cards scannable in a glance on the range.
+
+### B6. Accessibility at the same time — LOW
+Stale SVG labels: the approach flight is `aria-label="Average 11 wood flights, down the line"` though it now draws 8i too, and in All-shots mode neither label says "every shot" (`canvases/approach.tsx:558`, `canvases/chipping.tsx:572`). The tables are div grids with `role="button"` rows — keyboard and `aria-expanded` work (good), but there are no table/columnheader semantics, so a screen reader reads bare numbers with no header association. Disabled pills drop `aria-pressed` entirely (`canvases/chipping.tsx:319`), making their toggle state invisible to AT — keep `aria-pressed` alongside `aria-disabled`. No `prefers-reduced-motion` handling: the flight always animates and replays on every pill tap; reduced-motion users should get the finished frame. Chevron contrast (`text.tertiary`) is decorative-only — fine since the whole row is the control.
+
+## (c) Data and insight gaps
+
+### C1. GSPro columns the chip card never surfaces — HIGH value for low effort
+The chip exports carry `ClubSpeed`, `SmashFactor`, `BackSpin`, `VLA` (launch), `Decent`, `Path`, `FaceToTarget`, `AoA` per shot (`chip58/session_2026-12-08.csv` header), and Kevin's own notes keep reaching for exactly these ("low skid, launch 18°, back spin 1,236 rpm" — Dec 6 note, `canvases/chipping.tsx:963`). A smash or spin column (or a per-shot thin/fat flag derived from smash) would turn "which ones were thin?" from note-reading into a glance. The approach card already shows club/ball/smash/spin; the chip card shows none of them. The GOLFTEC transcriptions additionally carry a per-shot `score` (65, 74, …) that no card surfaces — mean/best score per group is a free quality metric.
+
+### C2. Chip table: no `n`, no lateral dispersion — HIGH value, low effort
+The approach table has `n`; the chip table doesn't, so after drops and no-offline exclusions you can't tell a 6-shot mean from a 12-shot mean (`canvases/chipping.tsx:697` header list). There is also no `Off ± SD` column — left/right tightness, which the PRD calls a core question, is only visible by opening each pattern, although every GSPro chip shot has `Offline`. Both fit: the chip table has 7 columns vs the approach card's 15.
+
+### C3. Approach table: carry SD exists but isn't shown — MEDIUM
+`csd` is packed in `DATA` and plotted as trend whiskers, but the table's Carry cell is a bare mean (`canvases/approach.tsx:722`). For gapping, carry spread *is* the number (PRD §7 Q5's pass criterion is a 15 yd carry band). Render Carry as mean ± SD like Total.
+
+### C4. Path / face data for the fade-window question — MEDIUM
+The notes hand-compute "path in the −2..+2 fade window: 9 of 17" per session (`canvases/approach.tsx:953-955`), and the transcribed CSVs carry `path_deg`/`ftp_deg` while GSPro has `Path`/`FaceToTarget`. A per-group "path n-in-window" or mean path ± SD column (GSPro + transcribed days only, absent otherwise per the never-fabricate rule) would put the swing-change metric Kevin is actually tracking on the card.
+
+### C5. Cross-session comparison is carry-only — MEDIUM
+The chip trend plots mean carry; nothing tracks dispersion over time (total SD, offline SD), roll ratio drift across GSPro days (same surface, so comparable under DATA-SPEC §2), or Half-vs-Full offline convergence — the question the approach card was built for. The approach trend already does mean ± SD; the chip trend could add an SD band, and both could add a small "Δ vs previous same-source session" on each table row in day view. Staleness is also hidden: in All, the 50°/PW rows are from Nov 19 and only a tiny date tag says so; an "N days ago" hint would help plan practice.
+
+### C6. Drops and flags are invisible on the card — LOW
+DATA-SPEC §4 requires recording every drop, and the packs do, but the card shows drops only as Notes prose. An `n=9 (1 dropped)` sub-label on the row, or a hollow marker for flagged survivors (e.g. Dec 6 11w shot 2, offline +25.6) in the pattern lane, would carry that through. `with_dropped` stats are specced as "kept available" but have no UI anywhere.
+
+### C7. Notes don't follow the selected day — LOW
+Both Notes sections render all ~10 paragraphs on every day (`canvases/chipping.tsx:954-967`). Day-keyed notes (show the selected day's paragraph first, rest collapsed) would make the section usable mid-practice.
+
+## (d) Code health
+
+### D1. ~70 % duplication between the canvases — HIGH maintenance cost
+716 of the chip card's 960 non-data lines are byte-identical to lines in the approach card (`Chip`, `ZoomPad`, `RowChevron`, `patOf`/`avg`/`sampSd`/`cov2s`, the projection stack, `buildTrack`, `headAt`, both ellipse helpers, `shadeHex`/`inkOn`, the day-row scroll effect, the App pill plumbing). The pill fix had to be applied as two parallel edit sets (`tests/fix-pills/work/edits/chip/01-05` vs `edits/appr/01-07`) — exactly the failure mode duplication causes — and drift is already visible: trend label collision avoidance exists only in the chip card (`canvases/chipping.tsx:784` vs the fixed ±8/12 px nudge at `canvases/approach.tsx:800`), `hopsForShot` only in approach, the `markStroke` land marker only in chip. If the canvas host can't import shared modules, generate both files from one template at pack time (`canvas/pack_gspro.py` already exists as the natural home).
+
+### D2. Embedded data is ~148 KB across the two cards — MEDIUM
+`chipping.tsx` line 7 (`DATA`, 18 KB) + line 10 (`SHOTS`, 79 KB); `approach.tsx` line 8 (51 KB). Most of it is per-shot flight `path` polylines (36 points, 1 dp) that the packer *derives* from physics anyway (DATA-SPEC §8). Options, best first: (1) solve the flight path at runtime from carry/peak (the port already exists per §8, and it kills the stale-DATA class of bug too); (2) quantize paths to integer deltas (~70 % smaller); (3) at minimum, drop the per-shot paths and reuse the group path scaled, as hops already do (`canvases/approach.tsx:196-201`).
+
+### D3. 60 fps whole-app re-render during the flight animation — MEDIUM
+`t` lives in `App` (`canvases/chipping.tsx:823,877-887`; `canvases/approach.tsx:814,870-880`), so every animation frame re-renders the pill rows, the table (including `patOf` per row), both trend charts and the Notes for up to ~8 s after every pill tap. Worse, `FlightView` rebuilds every track every frame (`buildTrack`/`buildShotTrack` inside render, `canvases/chipping.tsx:560-562`; `canvases/approach.tsx:547-549` — in All-shots/All-days that is 30+ tracks × ~70 points per frame), and `maxT` builds the same tracks again (`canvases/chipping.tsx:865-875`). Move `t` into `FlightView` (or reveal polylines with CSS `stroke-dashoffset` animation and drop per-frame state), memoize the built tracks on `[rows, allShots, day]`, and share them with the `maxT` computation. On a phone this is battery and jank, and it will get worse as days accumulate.
+
+### D4. Dead code and dated structure — LOW
+- `canvases/chipping.tsx:139-158`: a module-level camera (`CPOS/CTGT/CFOV/FWD/RIGHT/UP/FOC/proj/g3`) duplicating `CAM_CHIP` + `makeProj`; nothing reaches it (every caller shadows `g3` with `P.g3`).
+- `canvases/chipping.tsx:12`: `CLUBS` is unused (the real list is `PILL_CLUBS`, line 117).
+- `isGT` hardcodes day lists in both files (`canvases/chipping.tsx:31`, `canvases/approach.tsx:32`); the GT flag belongs on the group/day data, especially with the Nov 23 54° source still disputed (DATA-SPEC §9.4).
+- `canvases/approach.tsx:800`: trend end-labels offset by a fixed ±8/12; the chip trend has real collision avoidance (`canvases/chipping.tsx:780-786`) — port it before two series land within 10 px.
+
+### D5. Accessibility structure — LOW
+Covered in B6: div-grid tables without table semantics; stale flight `aria-label`s; no reduced-motion path; disabled pills drop `aria-pressed`. Positives worth keeping: real `<button>` pills with `aria-pressed`/`aria-disabled`, `data-chip`/`data-state` test hooks, keyboard row toggling with `aria-expanded`, reserved bold-width labels so toggling never reflows the pill row, and dash patterns carrying the Half/Full distinction so colour is never the only channel.
+
+## (e) Spec gaps and contradictions
+
+- **E1. DESIGN-SPEC §3 pill spec is stale** (predates the pill fixes, as README-REVIEW warns): it specs unselected = tinted fill (`${color}1A`/`40`); the code renders unselected as transparent-hollow with a muted outline and disabled as dashed (`canvases/chipping.tsx:302-310,322`). PRD §4.2's "on a day that only has one club, that club starts on and the other starts off" is now "the other is *disabled*" — a third state the specs don't have. Update both to the implemented three-state model — it is better than the spec (tinted fill read as "selected-ish" — the bug the fix removed).
+- **E2. Approach column order contradiction.** DESIGN-SPEC §3 says "… Launch, Side rpm, Spin, Peak …"; the code renders "… Launch, Spin, Side rpm, Peak …" (`canvases/approach.tsx:681,728-729`). PRD §4.5 lists a third, shorter set (no Ball, Launch or Side rpm at all). Pick one; today the PRD describes a table that doesn't exist.
+- **E3. Chip table headers lack the units the PRD specifies.** PRD §4.5: "Peak (ft) · Land (yd) · Total (yd …)"; code headers are bare `Peak/Land/Total` (`canvases/chipping.tsx:697`), units living only in a Notes paragraph. On a card whose Peak is in feet while everything else is yards, the header unit matters.
+- **E4. DESIGN-SPEC §2 width-1/no-outline rule still unmet**, as §2 itself admits: flight tracers/swatches/trend lines are `LW = 2` (`canvases/chipping.tsx:100`, `canvases/approach.tsx:51`), the flight land marker keeps a `bg.base` (white-in-light) outline (`canvases/chipping.tsx:597-598`), trend dots are r 4 (`canvases/chipping.tsx:808`, `canvases/approach.tsx:799`). Needs Kevin's call on scope (pattern lane only vs everywhere) — flagged, not silently fixed, per the spec's own instruction.
+- **E5. PRD §7 Q3 is answered by the code but open in the PRD**: `passes()` now applies club pills to Pitch/½/¾ (`canvases/chipping.tsx:131-132`); the PRD (§7.3) and DATA-SPEC (§9.7) still describe the old bypass as an open bug. Close it.
+- **E6. PRD §4.6 is stale**: "Five day ticks (Nov 20–26)" — both trends now span 8–9 days; the approach x-domain includes days that often have no series points. Both trends also space days evenly regardless of calendar gaps (1–5 days), which mildly distorts the time axis.
+- **E7. On-card Notes contradict each other about Nov 23 (chip)**: "GSPro Shot History, 54°…" followed two paragraphs later by "Nov 23 was recorded on GOLFTEC's simulator, not GSPro" (`canvases/chipping.tsx:958-959`) — the DATA-SPEC §9.4 source dispute leaked onto the card verbatim. Pending Kevin, the two paragraphs should at least agree with each other and with the GT tag (`isGT`, `canvases/chipping.tsx:31`).
+- **E8. Fixture tolerance vs packed precision**: PRD acceptance demands 0.01 agreement "before rounding for display", but chip `SHOTS` are packed at 0.1 yd, making that unachievable for SDs (A6). Either relax the acceptance to "as displayed" or pack 2 dp.
+- **E9. PRD §7 Q1 and Q2 remain open for Kevin** — Q1: Nov 20 54° ¾ sits under the Pitch pill (code maps `Q → P`, `canvases/chipping.tsx:119`, labelled "¾" in the row); Q2: Nov 19 totals (A3). Both behave as "today's behaviour" per the PRD; no change made or recommended until he answers. Also still open: DESIGN-SPEC §4's lane-height ambiguity (150 viewBox units ≈ 135–140 CSS px at 390).
+- **E10. Nothing tests the canvas against the fixtures.** `verify.py` recomputes CSVs → fixtures; the pill harness checks pill/filter/flight-count behaviour but no numbers. The stale chip `DATA` (A1) sat in a *passing* repo. Add a check that extracts `DATA`/`SHOTS` from the canvases and asserts them against `chip_groups.json`/`expected.json` (the ~60-line script used for this review can seed it), and wire it next to `verify.py`. While there, fix the harness's own §5 gap (A8).
+
+---
+
+*Also noted, no action needed: the per-day split tables, outlier drops and L/R counts in the canvases all match DATA-SPEC §3–§5 exactly (verified against the fixtures); the All view correctly picks the latest day per group and never pools; GT tags and never-merge rules are respected in the tables; the offline sign convention matches §5. The data layer is in good shape — the issues above are concentrated in the presentation layer and the stale precomputed copies.*
