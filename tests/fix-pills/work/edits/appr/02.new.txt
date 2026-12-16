@@ -1,0 +1,22 @@
+function swingName(s: string): string { return s === "H" ? "Half" : "Full"; }
+
+// Pill model. A pill is on only if the user left it on AND the selected day (or All) has data for it.
+type SwCat = "H" | "F";
+type Pills = { clubs: Record<string, boolean>; swings: Record<SwCat, boolean> };
+const PILL_CLUBS = ["11w", "8i"];
+const PILL_SWINGS: { cat: SwCat; label: string }[] = [{ cat: "H", label: "Half" }, { cat: "F", label: "Full" }];
+function swingCat(s: string): SwCat { return s === "H" ? "H" : "F"; }
+function rowsOf(day: ViewKey): Grp[] { return day === "all" ? ALL_ROWS : DATA[day]; }
+function pillsFor(day: ViewKey): Pills {
+  const src = rowsOf(day);
+  const clubs: Record<string, boolean> = {};
+  for (const c of PILL_CLUBS) clubs[c] = src.some((g) => g.c === c);
+  return { clubs, swings: { H: src.some((g) => swingCat(g.s) === "H"), F: src.some((g) => swingCat(g.s) === "F") } };
+}
+function effPills(p: Pills, a: Pills): Pills {
+  const clubs: Record<string, boolean> = {};
+  for (const c of PILL_CLUBS) clubs[c] = !!p.clubs[c] && !!a.clubs[c];
+  return { clubs, swings: { H: p.swings.H && a.swings.H, F: p.swings.F && a.swings.F } };
+}
+// The one filter: a group is shown only when its club pill AND its swing pill are on.
+function passes(g: Grp, p: Pills): boolean { return !!p.clubs[g.c] && !!p.swings[swingCat(g.s)]; }

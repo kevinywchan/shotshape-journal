@@ -1,0 +1,21 @@
+2026-11-24 session: GSPro machine export (default range). 50 shots. Copied from the uploaded export; file mtime 16:30 America/Edmonton. The CSV has no shot timestamps.
+
+Clubs as labelled in GSPro: LW rows 1–31, H3 rows 32–45, I6 rows 46–50. No FW3 rows. LW is treated as 58°, same mapping as Nov 20 (LW=58, SW=54) and Nov 22 (LW only, 58°). H3 is the 11 wood, same as earlier sessions. I6 is 6 iron; those shots are summarised only and were not added to a card.
+
+Chip/pitch split (revised): Kevin hit a deliberate 10/10/10 ladder in order, so shot order is the primary split, not carry clusters.
+- Short: rows 1–10. Kept n=10, nothing dropped.
+- Long: rows 11–20. Kept n=10, nothing dropped.
+- Pitch: rows 21–31 (11 shots; one extra or a retake). Dropped row 28 (total 46.83 yd, robust z 5.01; carry 39.20, z 2.41; smash 0.843, offline 14 right). Kept n=10.
+
+Boundary check (rows 8–12 and 19–22):
+- Row 8: carry 17.12, total 27.18 — with the first eight Shorts (carry 12–19, total 22–30).
+- Rows 9–10: carry 22.65 / 21.87, total 33.62 / 32.66 — sit with the Long cluster (similar to row 19 at 22.56 / 32.90) and long of Short rows 1–8. They stay in Short because the session was hit in order. Not outliers of the 1–10 Short group (total robust z 2.02 and 1.72).
+- Rows 11–12: carry 23.17 / 27.65, total 33.49 / 37.57 — Long.
+- Rows 19–20: carry 22.56 / 26.58, total 32.90 / 36.36 — Long.
+- Rows 21–22: carry 55.37 / 48.17, total 62.83 / 57.08 — clear Pitch step-up from row 20.
+
+Old cluster split (kept for reference, not used on the card): Short 1–8 n=8 carry 16.06 total 26.32 ± 2.40; Long 9–20 n=12 carry 26.31 total 36.36 ± 3.06; Pitch 21–31 kept n=10 carry 52.53 total 60.43 ± 2.19.
+
+Shot-order means (kept): Short n=10 carry 17.30 ± 3.42, total 27.68 ± 3.58; Long n=10 carry 27.12 ± 3.27, total 37.01 ± 2.93; Pitch n=10 carry 52.53 ± 3.31, total 60.43 ± 2.19.
+
+11w and 6 iron: unchanged from the earlier Nov 24 note.

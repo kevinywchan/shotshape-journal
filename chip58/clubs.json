@@ -1,0 +1,195 @@
+{
+ "session": "2026-11-19",
+ "note": "One entry per club: hue = P1 colour (base), p2 = darker shade of the same hue (solid, same line width as P1; colour alone separates P1/P2, see style). groups = P1 (executed shots only) and P2. excluded = shots left out of a group by intent (e.g. long attempts); rule outliers (robust z > 3.5, groups of 6+) are excluded automatically. A new club = one entry.",
+ "reserved_hues": {
+  "54": {
+   "hue": "#0d9488",
+   "p2": "#115e59"
+  }
+ },
+ "clubs": [
+  {
+   "id": "58",
+   "label": "58°",
+   "loft": 58,
+   "hue": "#dc2626",
+   "p2": "#991b1b",
+   "csv": "session_2026-11-19.csv",
+   "groups": {
+    "P1": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "P2": [
+     1,
+     2,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "names": {
+    "P1": "P1 (9–15)",
+    "P2": "P2 (1, 2, 16–25)"
+   },
+   "excluded": {
+    "P1": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "chart_refs": [
+    [
+     "LW 1:0.5",
+     0.5
+    ],
+    [
+     "SW 1:1",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "50",
+   "label": "50°",
+   "loft": 50,
+   "hue": "#f59e0b",
+   "p2": "#d97706",
+   "csv": "session_2026-11-19_gw50.csv",
+   "groups": {
+    "P1": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "P2": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "names": {
+    "P1": "P1 (1–5)",
+    "P2": "P2 (6–13)"
+   },
+   "excluded": {},
+   "chart_refs": [
+    [
+     "GW 1:1.5",
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "PW",
+   "label": "PW",
+   "loft": 45,
+   "hue": "#7c3aed",
+   "p2": "#5b21b6",
+   "csv": "session_2026-11-19_pw.csv",
+   "groups": {
+    "P1": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "P2": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "names": {
+    "P1": "P1 (1–4)",
+    "P2": "P2 (6–11)"
+   },
+   "excluded": {
+    "P1": [
+     5
+    ]
+   },
+   "chart_refs": [
+    [
+     "PW 1:2",
+     2.0
+    ]
+   ]
+  }
+ ],
+ "style": {
+  "note": "Line widths (pt) for the card scripts. Top-level keys = v11 (legacy, kept so v11 re-renders identically). 'thin_avg' = DEFAULT from v12 on: average arcs use the SAME width as the per-shot arcs, no white halo; only full opacity vs faint per-shot alpha separates them. P1 and P2 share every width. 'uniform' = DEFAULT from v16 on: one line width for flight, bounce, roll and strip lines; P1 dotted, P2 solid (power = line style, shade kept); table bars one modest width. v12–v15 scripts are pinned to 'thin_avg'.",
+  "avg_arc_lw": 3.4,
+  "avg_arc_halo_lw": 6.5,
+  "roll_lw": 2.6,
+  "table_bar_lw": 4.5,
+  "land_dot_s": 95,
+  "stop_dot_s": 55,
+  "legend_swatch_lw": 3.4,
+  "default": "uniform",
+  "thin_avg": {
+   "shot_arc_lw": 1.0,
+   "shot_arc_alpha": 0.24,
+   "shot_land_dot_s": 10,
+   "shot_land_dot_alpha": 0.45,
+   "avg_arc_lw": 1.0,
+   "avg_arc_alpha": 1.0,
+   "avg_arc_halo_lw": 0,
+   "roll_lw": 1.0,
+   "roll_dash": [
+    4,
+    3
+   ],
+   "land_dot_s": 30,
+   "land_dot_edge_lw": 0.8,
+   "stop_dot_s": 22,
+   "stop_dot_edge_lw": 1.2,
+   "table_bar_lw": 4.5,
+   "legend_swatch_lw": 3.4
+  },
+  "uniform": {
+   "line_lw": 1.6,
+   "table_lw": 2.4,
+   "legend_lw": 2.4,
+   "p1_dash": [
+    0.1,
+    2.0
+   ],
+   "p1_capstyle": "round",
+   "p2_dash": null,
+   "land_dot_s": 34,
+   "bounce_dot_s": 14,
+   "stop_dot_s": 40,
+   "stop_dot_edge_lw": 1.6,
+   "strip_land_s": 40,
+   "strip_stop_s": 80,
+   "lead_in_alpha": 0.45
+  }
+ }
+}

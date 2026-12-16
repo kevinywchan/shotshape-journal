@@ -1,0 +1,59 @@
+  const [day, setDay] = useState<ViewKey>("dec8");
+  const [pills, setPills] = useState<Pills>(() => pillsFor("dec8"));
+  const [flight, setFlight] = useState<FlightMode>("avg");
+  const [run, setRun] = useState(0);
+  const allShots = flight === "all";
+  const [t, setT] = useState(0);
+  const dayRowRef = useRef<HTMLDivElement | null>(null);
+
+  const avail = useMemo(() => pillsFor(day), [day]);
+  const eff = useMemo(() => effPills(pills, avail), [pills, avail]);
+
+  const selectDay = (d: ViewKey) => {
+    if (d === day) return;
+    setDay(d);
+    setPills(pillsFor(d));
+  };
+  const toggleClub = (c: string) => {
+    if (!avail.clubs[c]) return;
+    setPills((p) => ({ ...p, clubs: { ...p.clubs, [c]: !p.clubs[c] } }));
+    setRun((n) => n + 1);
+  };
+  const toggleSwing = (s: SwCat) => {
+    if (!avail.swings[s]) return;
+    setPills((p) => ({ ...p, swings: { ...p.swings, [s]: !p.swings[s] } }));
+    setRun((n) => n + 1);
+  };
+
+  useEffect(() => {
+    const row = dayRowRef.current;
+    if (!row) return;
+    const el = row.querySelector('[aria-pressed="true"]') as HTMLElement | null;
+    if (!el) return;
+    const rowRect = row.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const left = elRect.left - rowRect.left + row.scrollLeft;
+    const right = left + el.offsetWidth;
+    const viewLeft = row.scrollLeft;
+    const viewRight = viewLeft + row.clientWidth;
+    const pad = 8;
+    if (left < viewLeft + pad) row.scrollTo({ left: Math.max(0, left - pad), behavior: "smooth" });
+    else if (right > viewRight - pad) row.scrollTo({ left: right - row.clientWidth + pad, behavior: "smooth" });
+  }, [day]);
+
+  const show = (g: Grp): boolean => passes(g, eff);
+  const rows = useMemo(() => {
+    return rowsOf(day).filter((g) => passes(g, eff)).sort((a, b) => a.total - b.total);
+  }, [day, eff]);
+  const maxT = useMemo(() => {
+    const vis = rowsOf(day).filter((g) => passes(g, eff));
+    if (vis.length === 0) return 0;
+    const extras = allShots ? vis.flatMap((g) => shotsFor(g, day)) : [];
+    const P = makeProj(camFor(vis, extras));
+    if (allShots) {
+      if (extras.length === 0) return 0;
+      return Math.max(...extras.map((sh) => buildShotTrack(sh, P).end));
+    }
+    return Math.max(...vis.map((g) => buildTrack(g, P).end));
+  }, [day, eff, allShots]);
+

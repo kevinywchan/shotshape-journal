@@ -1,0 +1,94 @@
+function inkOn(hex: string): string {
+  const h = hex.startsWith("#") ? hex.slice(1) : "";
+  if (h.length !== 6 || /[^0-9a-fA-F]/.test(h)) return "#ffffff";
+  const lin = (i: number) => {
+    const x = parseInt(h.slice(i, i + 2), 16) / 255;
+    return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  };
+  const lum = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+  return lum > 0.4 ? "#111111" : "#ffffff";
+}
+
+/**
+ * One pill, three looks, and nothing else.
+ *  on       = filled in the pill colour, bold label, leading check.
+ *  off      = hollow (transparent), muted solid outline, regular label, no check.
+ *  disabled = hollow, faded, dashed outline, no check, ignores taps (the day has no data for it).
+ * Press (scale only, darker fill when already on) and the replay flash (a neutral ring) never change
+ * fill, outline or check, so they can't read as "selected". Width is reserved for the bold label plus
+ * check in every state, so toggling never moves the pills around it.
+ */
+function Chip({ label, selected, onClick, color, replay, disabled }: { label: string; selected?: boolean; onClick: () => void; color?: string; replay?: boolean; disabled?: boolean }) {
+  const theme = useGrokTheme();
+  const [pressed, setPressed] = useState(false);
+  const [flash, setFlash] = useState(false);
+  const flashRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (flashRef.current != null) clearTimeout(flashRef.current); }, []);
+  const dis = !!disabled;
+  const on = !dis && !!selected;
+  const ink = color || theme.text.primary;
+  const isHex = /^#([0-9a-fA-F]{6})$/.test(ink);
+  const fill = on ? (pressed && isHex ? shadeHex(ink, -0.2) : ink) : "transparent";
+  const fg = on ? (color ? inkOn(color) : theme.bg.base) : dis ? theme.text.tertiary : theme.text.secondary;
+  const edge = on ? (isHex ? shadeHex(ink, -0.25) : ink) : dis ? theme.border.default : (color ? `${color}99` : theme.text.tertiary);
+  const release = () => setPressed(false);
+  return (
+    <button
+      type="button"
+      data-chip={label}
+      data-state={dis ? "disabled" : on ? "on" : "off"}
+      title={dis ? `No ${label} data for this day` : undefined}
+      aria-pressed={dis ? undefined : on}
+      aria-disabled={dis}
+      onClick={() => {
+        release();
+        if (dis) return;
+        onClick();
+        if (replay) {
+          if (flashRef.current != null) clearTimeout(flashRef.current);
+          setFlash(true);
+          flashRef.current = setTimeout(() => setFlash(false), 220);
+        }
+      }}
+      onPointerDown={() => { if (!dis) setPressed(true); }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      style={{
+        boxSizing: "border-box",
+        height: CHIP_H,
+        padding: "0 12px",
+        margin: 0,
+        borderRadius: theme.radius.full,
+        border: `2px ${dis ? "dashed" : "solid"} ${edge}`,
+        background: fill,
+        color: fg,
+        opacity: dis ? 0.5 : 1,
+        fontFamily: theme.font.family,
+        fontSize: theme.font.label.fontSize,
+        lineHeight: theme.font.label.lineHeight,
+        cursor: dis ? "not-allowed" : "pointer",
+        display: "inline-flex",
+        flexShrink: 0,
+        alignItems: "center",
+        justifyContent: "center",
+        whiteSpace: "nowrap",
+        userSelect: "none",
+        touchAction: "manipulation",
+        transform: pressed && !dis ? "scale(0.96)" : "scale(1)",
+        transformOrigin: "center",
+        transition: "transform 80ms ease, background-color 120ms ease, box-shadow 160ms ease, color 120ms ease, border-color 120ms ease",
+        boxShadow: flash ? `0 0 0 3px ${theme.text.tertiary}` : "none",
+        WebkitTapHighlightColor: "transparent",
+      }}
+    >
+      <span style={{ display: "inline-grid", justifyItems: "center", alignItems: "center" }}>
+        <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden", fontWeight: 700 }}>{"✓ " + label}</span>
+        <span style={{ gridArea: "1 / 1", fontWeight: on ? 700 : 500 }}>
+          {on ? <span aria-hidden="true">{"✓ "}</span> : null}
+          {label}
+        </span>
+      </span>
+    </button>
+  );
+}

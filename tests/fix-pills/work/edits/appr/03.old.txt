@@ -1,0 +1,62 @@
+  const [day, setDay] = useState<ViewKey>("dec6");
+  const [onH, setOnH] = useState(() => DATA.dec6.some((g) => g.s === "H"));
+  const [onF, setOnF] = useState(() => DATA.dec6.some((g) => g.s === "F"));
+  const [on11, setOn11] = useState(() => DATA.dec6.some((g) => g.c === "11w"));
+  const [on8i, setOn8i] = useState(() => DATA.dec6.some((g) => g.c === "8i"));
+  const [flight, setFlight] = useState<FlightMode>("avg");
+  const [run, setRun] = useState(0);
+  const allShots = flight === "all";
+  const [t, setT] = useState(0);
+  const dayRowRef = useRef<HTMLDivElement | null>(null);
+
+  const selectDay = (d: ViewKey) => {
+    setDay(d);
+    if (d === "all") {
+      setOnH(ALL_ROWS.some((g) => g.s === "H"));
+      setOnF(ALL_ROWS.some((g) => g.s === "F"));
+      setOn11(ALL_ROWS.some((g) => g.c === "11w"));
+      setOn8i(ALL_ROWS.some((g) => g.c === "8i"));
+      return;
+    }
+    setOnH(DATA[d].some((g) => g.s === "H"));
+    setOnF(DATA[d].some((g) => g.s === "F"));
+    setOn11(DATA[d].some((g) => g.c === "11w"));
+    setOn8i(DATA[d].some((g) => g.c === "8i"));
+  };
+
+  useEffect(() => {
+    const row = dayRowRef.current;
+    if (!row) return;
+    const el = row.querySelector('[aria-pressed="true"]') as HTMLElement | null;
+    if (!el) return;
+    const rowRect = row.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const left = elRect.left - rowRect.left + row.scrollLeft;
+    const right = left + el.offsetWidth;
+    const viewLeft = row.scrollLeft;
+    const viewRight = viewLeft + row.clientWidth;
+    const pad = 8;
+    if (left < viewLeft + pad) row.scrollTo({ left: Math.max(0, left - pad), behavior: "smooth" });
+    else if (right > viewRight - pad) row.scrollTo({ left: right - row.clientWidth + pad, behavior: "smooth" });
+  }, [day]);
+
+  const clubOn = (c: string) => (c === "11w" ? on11 : on8i);
+  const show = (g: Grp): boolean => clubOn(g.c) && (g.s === "H" ? onH : onF);
+  const rows = useMemo(() => {
+    const srcRows = day === "all" ? ALL_ROWS : DATA[day];
+    const clubOrd = (c: string) => CLUBS.indexOf(c as (typeof CLUBS)[number]);
+    const swingOrd = (s: string) => (isHalf(s) ? 0 : 1);
+    return srcRows.filter(show).sort((a, b) => clubOrd(a.c) - clubOrd(b.c) || swingOrd(a.s) - swingOrd(b.s) || a.total - b.total);
+  }, [day, onH, onF, on11, on8i]);
+  const maxT = useMemo(() => {
+    const vis = (day === "all" ? ALL_ROWS : DATA[day]).filter(show);
+    if (vis.length === 0) return 0;
+    const P = makeProj(CAM);
+    if (allShots) {
+      const trs = vis.flatMap((g) => g.shots.map((sh) => buildShotTrack(g, sh, P)));
+      if (trs.length === 0) return 0;
+      return Math.max(...trs.map((tr) => tr.end));
+    }
+    return Math.max(...vis.map((g) => buildTrack(g, P).end));
+  }, [day, onH, onF, on11, on8i, allShots]);
+

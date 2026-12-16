@@ -1,0 +1,5 @@
+Dec 8 2026 GSPro driver (15 shots, DR rows in order). Deliberately slowed (~83 mph) with an extra-weak grip; right dispersion expected.
+Kevin tried a stronger grip on a few shots, then went back to weak. Which shots is INFERRED, not recorded:
+likely stronger grip = DR shots 5, 6, 8, 14, 15 (only shots with face closed to path; all finished 11-27 yd left). Kevin: "sound about right."
+Weak-grip trend uses the other 10: path mean +0.88, 5/10 in -2..+2. Strong set path mean +3.66.
+Sign note: GSPro FaceToPath column = Path - FaceToTarget (inverted). Use FaceToTarget - Path for face-to-path (+ = open).

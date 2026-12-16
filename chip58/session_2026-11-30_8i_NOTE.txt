@@ -1,0 +1,18 @@
+Nov 30 GOLFTEC 8i — Practice 11/30/2026 11:36 AM, 17 shots, screen club 8 IRON.
+
+Photos (unique; not a duplicate of Nov 26 or earlier):
+  rows 1–13: MD5 e0b7ae154498a78a1edfc41523fa2f07
+    EXIF DateTimeOriginal 2026:11:30 11:36:51 OffsetTimeOriginal -06:00 (America/Edmonton)
+  rows 5–17 + AVG: MD5 e573af8b3032244e0e3b7f4f2664f67c
+    EXIF DateTimeOriginal 2026:11:30 11:36:57 OffsetTimeOriginal -06:00
+The first photo shows rows 1–13 (the brief said 1–12; row 13 is visible at the bottom). Overlap 5–13 was cross-checked on both photos and agreed. A cursor sits in the gap between side deg and offline on photo 1 row 1 and photo 2 rows 7–8; the digits themselves are clear.
+
+Transcription: 17 rows, same schema as the Nov 26 8i CSV. No cell was marked uncertain; every value was readable on at least one crop (and on both photos for the overlap). On-screen AVG (score 97, ball 96, launch 19, back 3519, side 485, side deg 2, offline 9, carry 131, roll 16, total 148, flight 5.0, descent 34, height 16, club 65, smash 1.49, path 0, FTT 2) matches the rounded column means of the transcription (back 3519.29, side 484.53, smash exactly 1.4900, offline 9.06, carry 131.12, total 147.53, path −0.33, FTT 2.12). Smash on shots 4 and 16 is displayed as 1.5 and 1.6 (one decimal, as on screen). Shots 3 and 13 differ from carry+roll by 1 yd (GOLFTEC rounding); recorded totals are used.
+
+Groups (Kevin): shots 1–12 Full, 13–17 Half (last five meant to fly 100 with roll to 120). Same split rule as Nov 26.
+
+Outliers: robust z > 3.5, one pass, groups of 6 or more. Full n=12, nothing dropped (max z 2.70, shot 8 total 173; shot 1 carry 113 has z 1.59 and stays in). Half n=5, rule skipped. Informational only: Half shots 15 (carry 119, z 4.72) and 16 (carry 92, z 4.38) would have been carry outliers if the rule had run; they are kept.
+
+Path fade window −2 to +2 deg: 9 of 17 (Full 9 of 12, Half 0 of 5). Nov 26 GOLFTEC 8i baseline was 3 of 17.
+
+CSV also copied to chip58/session_2026-11-30_8i_golftec.csv (same bytes) for verify.py.
