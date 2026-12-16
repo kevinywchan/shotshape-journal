@@ -97,6 +97,14 @@ function patOf(shots: Shot[], fb: { carry: number; total: number; roll: number; 
   const carry = avg(cs), total = avg(ts);
   return { n: shots.length, carry, total, roll: total - carry, sd: sampSd(ts), ll: avg(os), sl: avg(sls), osd: sampSd(os), lo: cov2s(cs, os), so: cov2s(ts, sls) };
 }
+/** The group's stats from its drawn shots (patOf, the same call the table makes), laid over the group.
+ *  Flight Averages tracks, flight ovals, the camera and the trend read this, so they agree with the table.
+ *  Only the visual-model fields (path, hops, peak) stay as packed in DATA. */
+function drawnOf(g: Grp, day: ViewKey): Grp {
+  const p = patOf(shotsFor(g, day), g);
+  return { ...g, carry: p.carry, total: p.total, roll: p.roll, sd: p.sd, ll: p.ll, sl: p.sl, lo: p.lo, so: p.so };
+}
+
 const LW = 2;
 const DOT = "0.1 5";
 const TABLE_ROW_H = 40;
@@ -198,7 +206,8 @@ function buildTrack(g: Grp, P: Proj): Track {
   }
   const vx = g.sl - g.ll, vz = g.total - g.carry;
   const len = Math.hypot(vx, vz);
-  const ux = vx / len, uz = vz / len;
+  // Zero roll (land == finish): no direction to follow, so the hop/roll phase stays on the landing spot.
+  const ux = len < 1e-9 ? 0 : vx / len, uz = len < 1e-9 ? 0 : vz / len;
   let s0 = 0;
   let t0 = flightT;
   for (const h of g.hops) {
@@ -506,7 +515,7 @@ function ZoomPad({ children }: { children: ReactNode }) {
   return (
     <div
       ref={box}
-      style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: "none", overscrollBehavior: "none", userSelect: "none" }}
+      style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: view.z > 1 ? "none" : "pan-y", overscrollBehavior: view.z > 1 ? "none" : "auto", userSelect: "none" }}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -552,11 +561,12 @@ function FlightView({ rows, t, day, allShots }: { rows: Grp[]; t: number; day: V
   const markStroke = light ? theme.bg.base : theme.text.primary;
   const W = CW, H = CH;
   const visShots = rows.flatMap((g) => shotsFor(g, day).map((sh) => ({ g, sh })));
-  const P = makeProj(camFor(rows, allShots ? visShots.map((x) => x.sh) : []));
+  const drawn = rows.map((g) => drawnOf(g, day));
+  const P = makeProj(camFor(drawn, allShots ? visShots.map((x) => x.sh) : []));
   const g3 = P.g3;
   const far = P.far;
   const hw = P.hw;
-  const order = [...rows].sort((a, b) => b.total - a.total);
+  const order = [...drawn].sort((a, b) => b.total - a.total);
   const tracks = allShots
     ? visShots.map(({ g, sh }, i) => ({ g, tr: buildShotTrack(sh, P), i, tot: sh.t })).sort((a, b) => b.tot - a.tot)
     : order.map((g) => ({ g, tr: buildTrack(g, P), i: 0, tot: g.total }));
@@ -746,7 +756,9 @@ function PatternTable({ rows, day, allShots }: { rows: Grp[]; day: ViewKey; allS
 
 function TrendView({ show }: { show: (g: Grp) => boolean }) {
   const theme = useGrokTheme();
-  const W = 1280, H = 280, L = 56, R = 1090, T = 20, B = 240;
+  // Mobile-first viewBox: at 390 px the chart renders about 1:1, so 12-unit text is about 12 px.
+  const W = 360, L = 34, T = 22, PH = 236, FS = 12;
+  const B = T + PH;
   const ff = theme.font.family;
   const series: { g: Grp; vals: (number | null)[] }[] = [];
   const seen: Record<string, boolean> = {};
@@ -758,7 +770,7 @@ function TrendView({ show }: { show: (g: Grp) => boolean }) {
         g,
         vals: DAY_KEYS.map((dd) => {
           const x = DATA[dd].find((y) => y.c === g.c && y.s === g.s);
-          return x ? x.carry : null;
+          return x ? patOf(shotsFor(x, dd), x).carry : null;
         }),
       });
     }
@@ -768,7 +780,8 @@ function TrendView({ show }: { show: (g: Grp) => boolean }) {
   const hi = all.length ? Math.ceil(Math.max(...all) / 5) * 5 : 30;
   const span = Math.max(hi - lo, 5);
   const step = span > 40 ? 10 : 5;
-  const mx = (i: number) => L + 40 + (i / (DAY_KEYS.length - 1)) * (R - L - 80);
+  const x0 = L + 8, x1 = W - 8;
+  const mx = (i: number) => x0 + (i / (DAY_KEYS.length - 1)) * (x1 - x0);
   const my = (v: number) => B - ((v - lo) / span) * (B - T);
   const ticks: number[] = [];
   for (let v = lo; v <= lo + span; v += step) ticks.push(v);
@@ -777,22 +790,26 @@ function TrendView({ show }: { show: (g: Grp) => boolean }) {
     vals.forEach((v, j) => { if (v !== null) i = j; });
     return i;
   };
-  const ends = series.map((s) => {
+  // Direct labels sit in a key under the plot, grouped by club, so they never collide with the lines.
+  const clubOrd = (c: string) => { const i = PILL_CLUBS.indexOf(c); return i < 0 ? PILL_CLUBS.length : i; };
+  const swOrd = (s: string) => (s === "S" ? 0 : s === "L" ? 1 : s === "H" ? 2 : s === "Q" ? 3 : 4);
+  const keyItems = series.map((s) => {
     const i = lastI(s.vals);
-    return { k: key(s.g), y: my(s.vals[i] as number) };
-  }).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 17) ends[i].y = ends[i - 1].y + 17;
-  const labY: Record<string, number> = {};
-  ends.forEach((e) => { labY[e.k] = e.y; });
+    return { g: s.g, label: `${key(s.g)} ${(s.vals[i] as number).toFixed(1)}` };
+  }).sort((a, b) => clubOrd(a.g.c) - clubOrd(b.g.c) || swOrd(a.g.s) - swOrd(b.g.s));
+  const perRow = 3, cellW = W / perRow, rowH = 20;
+  const keyTop = B + 64;
+  const keyRows = Math.ceil(keyItems.length / perRow);
+  const H = keyItems.length ? keyTop + keyRows * rowH + 2 : B + 62;
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average carry per group across the days">
+    <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average carry per group across the days" style={{ display: "block" }}>
       {ticks.map((v) => (
         <g key={v}>
-          <line x1={L} x2={R} y1={my(v)} y2={my(v)} stroke={theme.border.subtle} strokeWidth={1} />
-          <text x={L - 10} y={my(v) + 5} textAnchor="end" fontSize={14} fontFamily={ff} fill={theme.text.tertiary}>{v === ticks[ticks.length - 1] ? `${v} yd` : String(v)}</text>
+          <line x1={L} x2={W - 4} y1={my(v)} y2={my(v)} stroke={theme.border.subtle} strokeWidth={1} />
+          <text x={L - 6} y={my(v) + 4} textAnchor="end" fontSize={FS} fontFamily={ff} fill={theme.text.tertiary}>{v === ticks[ticks.length - 1] ? `${v} yd` : String(v)}</text>
         </g>
       ))}
-      {DAY_KEYS.map((d, i) => <text key={d} x={mx(i)} y={B + 26} textAnchor="middle" fontSize={14} fontFamily={ff} fill={theme.text.tertiary}>{DAY_SHORT[d]}</text>)}
+      {DAY_KEYS.map((d, i) => <text key={d} x={mx(i)} y={B + 14} textAnchor="end" fontSize={FS} fontFamily={ff} fill={theme.text.tertiary} transform={`rotate(-45 ${mx(i)} ${B + 14})`}>{DAY_SHORT[d]}</text>)}
       {series.map((s) => {
         const c = col(s.g);
         const short = isShortStyle(s.g.s);
@@ -801,12 +818,23 @@ function TrendView({ show }: { show: (g: Grp) => boolean }) {
           const a = s.vals[i], b = s.vals[i + 1];
           if (a !== null && b !== null) segs.push(`${mx(i)},${my(a)} ${mx(i + 1)},${my(b)}`);
         }
-        const iLast = lastI(s.vals);
         return (
           <g key={key(s.g)}>
             {segs.map((pts, i) => <polyline key={i} points={pts} fill="none" stroke={c} strokeWidth={LW} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={short ? DOT : undefined} />)}
             {s.vals.map((v, i) => v !== null ? <circle key={i} cx={mx(i)} cy={my(v)} r={4} fill={c} /> : null)}
-            <text x={mx(iLast) + 14} y={labY[key(s.g)] + 5} fontSize={14} fontFamily={ff} fill={theme.text.secondary}>{`${key(s.g)} ${(s.vals[iLast] as number).toFixed(1)}`}</text>
+          </g>
+        );
+      })}
+      {keyItems.map((it, k) => {
+        const cx = (k % perRow) * cellW + 4;
+        const cy = keyTop + Math.floor(k / perRow) * rowH + rowH / 2;
+        const c = col(it.g);
+        const short = isShortStyle(it.g.s);
+        return (
+          <g key={"k" + key(it.g)}>
+            <line x1={cx} x2={cx + 18} y1={cy} y2={cy} stroke={c} strokeWidth={LW} strokeLinecap="round" strokeDasharray={short ? DOT : undefined} />
+            <circle cx={cx + 9} cy={cy} r={3.5} fill={c} />
+            <text x={cx + 23} y={cy + 4} fontSize={FS} fontFamily={ff} fill={theme.text.secondary}>{it.label}</text>
           </g>
         );
       })}
@@ -863,7 +891,7 @@ export default function App() {
     return rowsOf(day).filter((g) => passes(g, eff)).sort((a, b) => a.total - b.total);
   }, [day, eff]);
   const maxT = useMemo(() => {
-    const vis = rowsOf(day).filter((g) => passes(g, eff));
+    const vis = rowsOf(day).filter((g) => passes(g, eff)).map((g) => drawnOf(g, day));
     if (vis.length === 0) return 0;
     const extras = allShots ? vis.flatMap((g) => shotsFor(g, day)) : [];
     const P = makeProj(camFor(vis, extras));

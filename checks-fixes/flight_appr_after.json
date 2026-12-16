@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "which": "appr",
+  "variant": "after",
+  "groups": 19,
+  "finishAgree": 19,
+  "landAgree": null,
+  "fails": [],
+  "ovalsAgree": 19,
+  "nan": 0
+ },
+ "res": [
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 127.6,
+    "total": 145.24
+   },
+   "data": {
+    "carry": 127.6,
+    "total": 145.24
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 163.98,
+    "total": 179.6
+   },
+   "data": {
+    "carry": 163.98,
+    "total": 179.6
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov22",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 150.2,
+    "total": 166.59
+   },
+   "data": {
+    "carry": 150.21,
+    "total": 166.59
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov22",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 167.51,
+    "total": 183.77
+   },
+   "data": {
+    "carry": 167.51,
+    "total": 183.77
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov23",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 141.43,
+    "total": 151.09
+   },
+   "data": {
+    "carry": 141.43,
+    "total": 151.04
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov24",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 157.22,
+    "total": 171.62
+   },
+   "data": {
+    "carry": 157.23,
+    "total": 171.62
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov26",
+   "key": "8i H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 105.5,
+    "total": 125.17
+   },
+   "data": {
+    "carry": 105.5,
+    "total": 125.17
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov26",
+   "key": "8i F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 151.18,
+    "total": 160.82
+   },
+   "data": {
+    "carry": 151.18,
+    "total": 160.82
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov26",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 130.78,
+    "total": 137.89
+   },
+   "data": {
+    "carry": 130.78,
+    "total": 137.89
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov26",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 174.2,
+    "total": 174.8
+   },
+   "data": {
+    "carry": 174.2,
+    "total": 174.8
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov27",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 141.58,
+    "total": 156.21
+   },
+   "data": {
+    "carry": 141.57,
+    "total": 156.21
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov27",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 166.35,
+    "total": 178.67
+   },
+   "data": {
+    "carry": 166.35,
+    "total": 178.67
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov30",
+   "key": "8i H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 105.2,
+    "total": 128.4
+   },
+   "data": {
+    "carry": 105.2,
+    "total": 128.4
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov30",
+   "key": "8i F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 141.92,
+    "total": 155.5
+   },
+   "data": {
+    "carry": 141.92,
+    "total": 155.5
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec6",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 118.09,
+    "total": 134.63
+   },
+   "data": {
+    "carry": 118.09,
+    "total": 134.63
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "11w H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 118.09,
+    "total": 134.63
+   },
+   "data": {
+    "carry": 118.09,
+    "total": 134.63
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "8i H",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 105.2,
+    "total": 128.4
+   },
+   "data": {
+    "carry": 105.2,
+    "total": 128.4
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "8i F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 141.92,
+    "total": 155.5
+   },
+   "data": {
+    "carry": 141.92,
+    "total": 155.5
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "11w F",
+   "finishOK": true,
+   "landOK": null,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 166.35,
+    "total": 178.67
+   },
+   "data": {
+    "carry": 166.35,
+    "total": 178.67
+   },
+   "nanCount": 0
+  }
+ ]
+}

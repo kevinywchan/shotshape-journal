@@ -1,4 +1,4 @@
-import { Page, Section, Text, Grid, useGrokTheme, useState, useEffect, useMemo, useRef, type ReactNode, type PointerEvent } from "grok/canvas";
+import { Page, Section, Text, useGrokTheme, useState, useEffect, useMemo, useRef, type ReactNode, type PointerEvent } from "grok/canvas";
 
 type Shot = { c: number; t: number; o: number; sl: number; p: number[] };
 type Grp = { c: string; s: string; n: number; carry: number; csd: number; roll: number; total: number; tsd: number; club: number; smash: number; spin: number; ball: number; launch: number; sspin: number; peak: number; desc: number; ll: number; sl: number; osd: number; L: number; R: number; hops: number[][]; path: number[]; lo: number[]; so: number[]; shots: Shot[]; src?: DayKey };
@@ -48,6 +48,13 @@ const ALL_ROWS: Grp[] = (() => {
   }
   return out;
 })();
+/** The group's stats from its drawn shots (patOf, the same call the table makes), laid over the group.
+ *  Flight Averages tracks, flight ovals, the All-shots hop scaling and the trend read this, so they agree with the table. */
+function drawnOf(g: Grp): Grp {
+  const p = patOf(g.shots, g);
+  return { ...g, n: p.n, carry: p.carry, total: p.total, roll: p.roll, tsd: p.sd, csd: g.shots.length ? sampSd(g.shots.map((s) => s.c)) : g.csd, ll: p.ll, sl: p.sl, osd: p.osd, lo: p.lo, so: p.so };
+}
+
 const LW = 2;
 const DOT = "0.1 5";
 const TABLE_ROW_H = 40;
@@ -169,7 +176,8 @@ function buildTrack(g: Grp, P: Proj): Track {
   }
   const vx = g.sl - g.ll, vz = g.total - g.carry;
   const len = Math.hypot(vx, vz);
-  const ux = vx / len, uz = vz / len;
+  // Zero roll (land == finish): no direction to follow, so the hop/roll phase stays on the landing spot.
+  const ux = len < 1e-9 ? 0 : vx / len, uz = len < 1e-9 ? 0 : vz / len;
   let s0 = 0;
   let t0 = flightT;
   for (const h of g.hops) {
@@ -494,7 +502,7 @@ function ZoomPad({ children }: { children: ReactNode }) {
   return (
     <div
       ref={box}
-      style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: "none", overscrollBehavior: "none", userSelect: "none" }}
+      style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: view.z > 1 ? "none" : "pan-y", overscrollBehavior: view.z > 1 ? "none" : "auto", userSelect: "none" }}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -543,7 +551,7 @@ function FlightView({ rows, t, allShots }: { rows: Grp[]; t: number; allShots: b
   const g3 = P.g3;
   const far = P.far;
   const hw = P.hw;
-  const order = [...rows].sort((a, b) => b.total - a.total);
+  const order = rows.map(drawnOf).sort((a, b) => b.total - a.total);
   const tracks = allShots
     ? order.flatMap((g) => g.shots.map((sh, i) => ({ g, tr: buildShotTrack(g, sh, P), i, tot: sh.t }))).sort((a, b) => b.tot - a.tot)
     : order.map((g) => ({ g, tr: buildTrack(g, P), i: 0, tot: g.total }));
@@ -674,11 +682,12 @@ function Swatch({ g }: { g: Grp }) {
 
 function StatsTable({ rows, allShots }: { rows: Grp[]; allShots: boolean }) {
   const theme = useGrokTheme();
-  const cols = "28px 100px 40px 64px 64px 56px 56px 60px 64px 56px 76px 56px 56px 64px 52px";
+  // Off (land mean ± 1 SD) sits right after Total so it is on screen at 390 px without sideways scrolling.
+  const cols = "28px 92px 36px 54px 56px 60px 56px 56px 60px 64px 56px 76px 56px 56px 52px";
   const stickyBg = (pressed: boolean, isOpen: boolean) => pressed ? theme.border.default : (isOpen ? theme.bg.subtle : theme.bg.base);
-  const cell: { textAlign: "center"; fontSize: number; lineHeight: string; color: string; fontVariantNumeric: "tabular-nums"; padding: string; minWidth: number; whiteSpace: "nowrap"; boxSizing: "border-box" } = { textAlign: "center", fontSize: 12, lineHeight: "15px", color: theme.text.primary, fontVariantNumeric: "tabular-nums", padding: "6px 8px", minWidth: 0, whiteSpace: "nowrap", boxSizing: "border-box" };
-  const head: { textAlign: "center"; fontSize: number; lineHeight: string; color: string; fontWeight: number; padding: string; minWidth: number; whiteSpace: "nowrap"; boxSizing: "border-box"; background: string } = { textAlign: "center", fontSize: 11, lineHeight: "13px", color: theme.text.secondary, fontWeight: theme.weight.medium, padding: "6px 8px", minWidth: 0, whiteSpace: "nowrap", boxSizing: "border-box", background: theme.bg.base };
-  const heads = ["", "Swing", "n", "Carry", "Total", "Club", "Ball", "Smash", "Launch", "Spin", "Side rpm", "Peak", "Desc", "Off", "L/R"];
+  const cell: { textAlign: "center"; fontSize: number; lineHeight: string; color: string; fontVariantNumeric: "tabular-nums"; padding: string; minWidth: number; whiteSpace: "nowrap"; boxSizing: "border-box" } = { textAlign: "center", fontSize: 12, lineHeight: "15px", color: theme.text.primary, fontVariantNumeric: "tabular-nums", padding: "6px 4px", minWidth: 0, whiteSpace: "nowrap", boxSizing: "border-box" };
+  const head: { textAlign: "center"; fontSize: number; lineHeight: string; color: string; fontWeight: number; padding: string; minWidth: number; whiteSpace: "nowrap"; boxSizing: "border-box"; background: string } = { textAlign: "center", fontSize: 11, lineHeight: "13px", color: theme.text.secondary, fontWeight: theme.weight.medium, padding: "6px 4px", minWidth: 0, whiteSpace: "nowrap", boxSizing: "border-box", background: theme.bg.base };
+  const heads = ["", "Swing", "n", "Carry", "Total", "Off", "Club", "Ball", "Smash", "Launch", "Spin", "Side rpm", "Peak", "Desc", "L/R"];
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [pressKey, setPressKey] = useState<string | null>(null);
   const xmax = 225;
@@ -721,6 +730,7 @@ function StatsTable({ rows, allShots }: { rows: Grp[]; allShots: boolean }) {
               <div style={cell}>{p.n}</div>
               <div style={cell}>{p.carry.toFixed(1)}</div>
               <div style={cell}><div>{p.total.toFixed(1)}</div><div>{`±${p.sd.toFixed(1)}`}</div></div>
+              <div style={cell}><div>{p.ll.toFixed(1)}</div><div>{`±${p.osd.toFixed(1)}`}</div></div>
               <div style={cell}>{g.club.toFixed(1)}</div>
               <div style={cell}>{g.ball.toFixed(1)}</div>
               <div style={cell}>{g.smash.toFixed(2)}</div>
@@ -729,7 +739,6 @@ function StatsTable({ rows, allShots }: { rows: Grp[]; allShots: boolean }) {
               <div style={cell}>{String(g.sspin)}</div>
               <div style={cell}>{g.peak.toFixed(0)}</div>
               <div style={cell}>{`${g.desc.toFixed(0)}°`}</div>
-              <div style={cell}><div>{p.ll.toFixed(1)}</div><div>{`±${p.osd.toFixed(1)}`}</div></div>
               <div style={cell}>{`${g.L}/${g.R}`}</div>
             </div>
             {isOpen ? <div style={{ position: "sticky", left: 0, width: "100%", maxWidth: "100%", overflow: "hidden", background: theme.bg.subtle, borderBottom: `1px solid ${theme.border.subtle}` }}><PatternLane g={g} xmax={xmax} allShots={allShots} /></div> : null}
@@ -742,13 +751,16 @@ function StatsTable({ rows, allShots }: { rows: Grp[]; allShots: boolean }) {
 
 function TrendPanel({ kind, show }: { kind: "carry" | "offline"; show: (g: Grp) => boolean }) {
   const theme = useGrokTheme();
-  const W = 600, H = 260, L = 52, R = 470, T = 20, B = 220;
+  // Mobile-first viewBox: panels stack full width, so at 390 px 12-unit text renders at about 12 px.
+  const W = 360, L = 52, T = 30, PH = 210, FS = 12;
+  const B = T + PH;
   const ff = theme.font.family;
   const series = CLUBS.flatMap((c) => ["H", "F"].map((s) => {
     const vals = DAY_KEYS.map((d) => {
       const g = DATA[d].find((x) => x.c === c && x.s === s);
       if (!g || !show(g)) return null;
-      return kind === "carry" ? { m: g.carry, sd: g.csd } : { m: g.ll, sd: g.osd };
+      const dg = drawnOf(g);
+      return kind === "carry" ? { m: dg.carry, sd: dg.csd } : { m: dg.ll, sd: dg.osd };
     });
     return { c, s, vals };
   })).filter((sr) => sr.vals.some((v) => v !== null));
@@ -760,23 +772,33 @@ function TrendPanel({ kind, show }: { kind: "carry" | "offline"; show: (g: Grp) 
   const hi = Math.ceil((hi0 + pad) / 10) * 10;
   const span = Math.max(hi - lo, 10);
   const step = span > 60 ? 20 : 10;
-  const mx = (i: number) => L + 50 + (i / Math.max(DAY_KEYS.length - 1, 1)) * (R - L - 100);
+  const x0 = L + 10, x1 = W - 10;
+  const mx = (i: number) => x0 + (i / Math.max(DAY_KEYS.length - 1, 1)) * (x1 - x0);
   const my = (v: number) => B - ((v - lo) / span) * (B - T);
   const ticks: number[] = [];
   for (let v = lo; v <= hi; v += step) ticks.push(v);
-  const unit = kind === "carry" ? "yd" : "yd";
+  const unit = "yd";
   const title = kind === "carry" ? "Carry" : "Offline";
+  // Direct labels sit in a key under the plot so they never collide with the whiskers.
+  const keyItems = series.map((sr) => {
+    const last = [...sr.vals].map((v, i) => ({ v, i })).filter((x) => x.v !== null).pop();
+    return { c: sr.c, s: sr.s, label: `${sr.c} ${swingName(sr.s)} ${(last!.v!.m).toFixed(1)}` };
+  });
+  const perRow = 2, cellW = W / perRow, rowH = 20;
+  const keyTop = B + 62;
+  const keyRows = Math.ceil(keyItems.length / perRow);
+  const H = keyItems.length ? keyTop + keyRows * rowH + 2 : B + 60;
   return (
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title} by date`}>
-      <text x={L} y={16} fontSize={14} fontFamily={ff} fill={theme.text.secondary}>{title}</text>
+    <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title} by date`} style={{ display: "block" }}>
+      <text x={L} y={16} fontSize={FS + 1} fontFamily={ff} fill={theme.text.secondary}>{title}</text>
       {ticks.map((v) => (
         <g key={v}>
-          <line x1={L} x2={R} y1={my(v)} y2={my(v)} stroke={theme.border.subtle} strokeWidth={1} />
-          <text x={L - 8} y={my(v) + 4} textAnchor="end" fontSize={12} fontFamily={ff} fill={theme.text.tertiary}>{v === ticks[ticks.length - 1] ? `${v} ${unit}` : String(v)}</text>
+          <line x1={L} x2={W - 4} y1={my(v)} y2={my(v)} stroke={theme.border.subtle} strokeWidth={1} />
+          <text x={L - 6} y={my(v) + 4} textAnchor="end" fontSize={FS} fontFamily={ff} fill={theme.text.tertiary}>{v === ticks[ticks.length - 1] ? `${v} ${unit}` : String(v)}</text>
         </g>
       ))}
-      {kind === "offline" ? <line x1={L} x2={R} y1={my(0)} y2={my(0)} stroke={theme.border.default} strokeWidth={1} /> : null}
-      {DAY_KEYS.map((d, i) => <text key={d} x={mx(i)} y={B + 24} textAnchor="middle" fontSize={14} fontFamily={ff} fill={theme.text.tertiary}>{DAY_SHORT[d]}</text>)}
+      {kind === "offline" ? <line x1={L} x2={W - 4} y1={my(0)} y2={my(0)} stroke={theme.border.default} strokeWidth={1} /> : null}
+      {DAY_KEYS.map((d, i) => <text key={d} x={mx(i)} y={B + 14} textAnchor="end" fontSize={FS} fontFamily={ff} fill={theme.text.tertiary} transform={`rotate(-45 ${mx(i)} ${B + 14})`}>{DAY_SHORT[d]}</text>)}
       {series.map((sr) => {
         const c = HUE[sr.c][isHalf(sr.s) ? 0 : 1];
         const half = isHalf(sr.s);
@@ -785,7 +807,6 @@ function TrendPanel({ kind, show }: { kind: "carry" | "offline"; show: (g: Grp) 
           const a = sr.vals[i], b = sr.vals[i + 1];
           if (a && b) segs.push(`${mx(i)},${my(a.m)} ${mx(i + 1)},${my(b.m)}`);
         }
-        const last = [...sr.vals].map((v, i) => ({ v, i })).filter((x) => x.v !== null).pop();
         return (
           <g key={sr.c + " " + sr.s}>
             {sr.vals.map((v, i) => v ? (
@@ -797,7 +818,19 @@ function TrendPanel({ kind, show }: { kind: "carry" | "offline"; show: (g: Grp) 
             ) : null)}
             {segs.map((pts, i) => <polyline key={i} points={pts} fill="none" stroke={c} strokeWidth={LW} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={half ? DOT : undefined} />)}
             {sr.vals.map((v, i) => v ? <circle key={"c" + i} cx={mx(i)} cy={my(v.m)} r={4} fill={c} /> : null)}
-            {last && last.v ? <text x={mx(last.i) + 14} y={my(last.v.m) + (half ? -8 : 12)} fontSize={14} fontFamily={ff} fill={theme.text.secondary}>{`${sr.c} ${swingName(sr.s)} ${last.v.m.toFixed(1)}`}</text> : null}
+          </g>
+        );
+      })}
+      {keyItems.map((it, k) => {
+        const cx = (k % perRow) * cellW + 40;
+        const cy = keyTop + Math.floor(k / perRow) * rowH + rowH / 2;
+        const c = HUE[it.c][isHalf(it.s) ? 0 : 1];
+        const half = isHalf(it.s);
+        return (
+          <g key={"k" + it.c + " " + it.s}>
+            <line x1={cx} x2={cx + 18} y1={cy} y2={cy} stroke={c} strokeWidth={LW} strokeLinecap="round" strokeDasharray={half ? DOT : undefined} />
+            <circle cx={cx + 9} cy={cy} r={3.5} fill={c} />
+            <text x={cx + 23} y={cy + 4} fontSize={FS} fontFamily={ff} fill={theme.text.secondary}>{it.label}</text>
           </g>
         );
       })}
@@ -860,11 +893,11 @@ export default function App() {
     if (vis.length === 0) return 0;
     const P = makeProj(CAM);
     if (allShots) {
-      const trs = vis.flatMap((g) => g.shots.map((sh) => buildShotTrack(g, sh, P)));
+      const trs = vis.flatMap((g) => g.shots.map((sh) => buildShotTrack(drawnOf(g), sh, P)));
       if (trs.length === 0) return 0;
       return Math.max(...trs.map((tr) => tr.end));
     }
-    return Math.max(...vis.map((g) => buildTrack(g, P).end));
+    return Math.max(...vis.map((g) => buildTrack(drawnOf(g), P).end));
   }, [day, eff, allShots]);
 
   useEffect(() => {
@@ -935,10 +968,10 @@ export default function App() {
         <StatsTable key={String(day)} rows={rows} allShots={allShots} />
       </Section>
       <Section heading="Trend">
-        <Grid columns={2} plain>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, width: "100%", minWidth: 0 }}>
           <TrendPanel kind="carry" show={show} />
           <TrendPanel kind="offline" show={show} />
-        </Grid>
+        </div>
       </Section>
       <Section heading="Notes">
         <Text>Nov 20. Weak-grip drill. GSPro default range. Groups inferred from the description. Nothing dropped.</Text>
