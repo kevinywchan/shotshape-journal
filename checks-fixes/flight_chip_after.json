@@ -1,0 +1,745 @@
+{
+ "summary": {
+  "which": "chip",
+  "variant": "after",
+  "groups": 43,
+  "finishAgree": 43,
+  "landAgree": 43,
+  "fails": [],
+  "ovalsAgree": 43,
+  "nan": 0
+ },
+ "res": [
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 10.33,
+    "total": 16.67
+   },
+   "data": {
+    "carry": 10.14,
+    "total": 16.57
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 21.67,
+    "total": 29.75
+   },
+   "data": {
+    "carry": 21.67,
+    "total": 29.75
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "50° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 12.2,
+    "total": 21.4
+   },
+   "data": {
+    "carry": 12.2,
+    "total": 21.4
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "50° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 26.14,
+    "total": 39.71
+   },
+   "data": {
+    "carry": 26.14,
+    "total": 39.71
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "PW S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 12.25,
+    "total": 24.25
+   },
+   "data": {
+    "carry": 12.25,
+    "total": 24.25
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov19",
+   "key": "PW L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 24.4,
+    "total": 44.6
+   },
+   "data": {
+    "carry": 24.4,
+    "total": 44.6
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 12.08,
+    "total": 22.18
+   },
+   "data": {
+    "carry": 12.08,
+    "total": 22.19
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 23.55,
+    "total": 33.69
+   },
+   "data": {
+    "carry": 23.55,
+    "total": 33.69
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "54° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 15.02,
+    "total": 25.99
+   },
+   "data": {
+    "carry": 15.02,
+    "total": 26
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "54° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 25.5,
+    "total": 36.87
+   },
+   "data": {
+    "carry": 25.5,
+    "total": 36.87
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "54° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 32.94,
+    "total": 43.48
+   },
+   "data": {
+    "carry": 32.94,
+    "total": 43.48
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov20",
+   "key": "54° Q",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 63.79,
+    "total": 71.93
+   },
+   "data": {
+    "carry": 63.79,
+    "total": 71.95
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov22",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 10.5,
+    "total": 20.24
+   },
+   "data": {
+    "carry": 10.5,
+    "total": 20.25
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov22",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 22.06,
+    "total": 32.29
+   },
+   "data": {
+    "carry": 22.06,
+    "total": 32.29
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov22",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 42.33,
+    "total": 50.71
+   },
+   "data": {
+    "carry": 42.33,
+    "total": 50.72
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov23",
+   "key": "54° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 10.33,
+    "total": 17
+   },
+   "data": {
+    "carry": 10.33,
+    "total": 17
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov23",
+   "key": "54° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 19.56,
+    "total": 27.78
+   },
+   "data": {
+    "carry": 19.56,
+    "total": 28.11
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov23",
+   "key": "54° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 50.5,
+    "total": 56.9
+   },
+   "data": {
+    "carry": 50.5,
+    "total": 56.9
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov24",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 17.3,
+    "total": 27.68
+   },
+   "data": {
+    "carry": 17.3,
+    "total": 27.68
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov24",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 27.12,
+    "total": 37
+   },
+   "data": {
+    "carry": 27.12,
+    "total": 37.01
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov24",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 52.53,
+    "total": 60.43
+   },
+   "data": {
+    "carry": 52.53,
+    "total": 60.43
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov27",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 14.38,
+    "total": 21.52
+   },
+   "data": {
+    "carry": 14.38,
+    "total": 21.52
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov27",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 21.82,
+    "total": 27.77
+   },
+   "data": {
+    "carry": 21.83,
+    "total": 27.77
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "nov27",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 48.87,
+    "total": 50.74
+   },
+   "data": {
+    "carry": 48.87,
+    "total": 50.74
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec2",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 12.1,
+    "total": 19.56
+   },
+   "data": {
+    "carry": 12.1,
+    "total": 19.56
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec2",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 21.97,
+    "total": 28.34
+   },
+   "data": {
+    "carry": 21.97,
+    "total": 28.34
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec2",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 52.99,
+    "total": 55.7
+   },
+   "data": {
+    "carry": 52.99,
+    "total": 55.7
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec6",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 10.17,
+    "total": 17.26
+   },
+   "data": {
+    "carry": 10.17,
+    "total": 17.26
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec6",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 18.65,
+    "total": 26.13
+   },
+   "data": {
+    "carry": 18.65,
+    "total": 26.13
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec6",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 38.63,
+    "total": 41.75
+   },
+   "data": {
+    "carry": 38.63,
+    "total": 41.75
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec8",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 11.47,
+    "total": 18.83
+   },
+   "data": {
+    "carry": 11.47,
+    "total": 18.83
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "dec8",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 21.93,
+    "total": 28.96
+   },
+   "data": {
+    "carry": 21.92,
+    "total": 28.96
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "58° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 11.47,
+    "total": 18.83
+   },
+   "data": {
+    "carry": 11.47,
+    "total": 18.83
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "58° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 21.93,
+    "total": 28.96
+   },
+   "data": {
+    "carry": 21.92,
+    "total": 28.96
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "58° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 38.63,
+    "total": 41.75
+   },
+   "data": {
+    "carry": 38.63,
+    "total": 41.75
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "54° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 10.33,
+    "total": 17
+   },
+   "data": {
+    "carry": 10.33,
+    "total": 17
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "54° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 19.56,
+    "total": 27.78
+   },
+   "data": {
+    "carry": 19.56,
+    "total": 28.11
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "54° P",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 50.5,
+    "total": 56.9
+   },
+   "data": {
+    "carry": 50.5,
+    "total": 56.9
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "54° Q",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": false,
+   "table": {
+    "carry": 63.79,
+    "total": 71.93
+   },
+   "data": {
+    "carry": 63.79,
+    "total": 71.95
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "50° S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 12.2,
+    "total": 21.4
+   },
+   "data": {
+    "carry": 12.2,
+    "total": 21.4
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "50° L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 26.14,
+    "total": 39.71
+   },
+   "data": {
+    "carry": 26.14,
+    "total": 39.71
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "PW S",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 12.25,
+    "total": 24.25
+   },
+   "data": {
+    "carry": 12.25,
+    "total": 24.25
+   },
+   "nanCount": 0
+  },
+  {
+   "ovalOK": true,
+   "day": "all",
+   "key": "PW L",
+   "finishOK": true,
+   "landOK": true,
+   "finishMatchesStaleData": true,
+   "table": {
+    "carry": 24.4,
+    "total": 44.6
+   },
+   "data": {
+    "carry": 24.4,
+    "total": 44.6
+   },
+   "nanCount": 0
+  }
+ ]
+}

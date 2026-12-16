@@ -1,0 +1,776 @@
+{
+ "chip": [
+  {
+   "day": "nov19",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 6,
+    "carry": 10.333,
+    "total": 16.667,
+    "tsd": 0.516,
+    "csd": 0.816,
+    "ll": -0.167,
+    "osd": 0.408
+   },
+   "fixtureDiffs": {
+    "total": [
+     16.667,
+     16.5
+    ],
+    "tsd": [
+     0.516,
+     0.55
+    ]
+   }
+  },
+  {
+   "day": "nov19",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 12,
+    "carry": 21.667,
+    "total": 29.748,
+    "tsd": 2.958,
+    "csd": 2.348,
+    "ll": -0.417,
+    "osd": 1.311
+   },
+   "fixtureDiffs": {
+    "tsd": [
+     2.958,
+     2.83
+    ]
+   }
+  },
+  {
+   "day": "nov19",
+   "group": "50° S",
+   "fixture": true,
+   "table": {
+    "n": 5,
+    "carry": 12.2,
+    "total": 21.398,
+    "tsd": 3.911,
+    "csd": 3.421,
+    "ll": 0.4,
+    "osd": 0.548
+   },
+   "fixtureDiffs": {
+    "total": [
+     21.398,
+     21.2
+    ],
+    "tsd": [
+     3.911,
+     3.83
+    ]
+   }
+  },
+  {
+   "day": "nov19",
+   "group": "50° L",
+   "fixture": true,
+   "table": {
+    "n": 7,
+    "carry": 26.143,
+    "total": 39.713,
+    "tsd": 3.201,
+    "csd": 1.864,
+    "ll": -0.143,
+    "osd": 0.9
+   },
+   "fixtureDiffs": {
+    "total": [
+     39.713,
+     39.43
+    ],
+    "tsd": [
+     3.201,
+     3.1
+    ]
+   }
+  },
+  {
+   "day": "nov19",
+   "group": "PW S",
+   "fixture": true,
+   "table": {
+    "n": 4,
+    "carry": 12.25,
+    "total": 24.247,
+    "tsd": 2.758,
+    "csd": 1.893,
+    "ll": 0.0,
+    "osd": 0.816
+   },
+   "fixtureDiffs": {
+    "total": [
+     24.247,
+     24.5
+    ],
+    "tsd": [
+     2.758,
+     2.65
+    ]
+   }
+  },
+  {
+   "day": "nov19",
+   "group": "PW L",
+   "fixture": true,
+   "table": {
+    "n": 5,
+    "carry": 24.4,
+    "total": 44.598,
+    "tsd": 2.701,
+    "csd": 2.074,
+    "ll": -0.2,
+    "osd": 1.095
+   },
+   "fixtureDiffs": {
+    "total": [
+     44.598,
+     45.0
+    ],
+    "tsd": [
+     2.701,
+     2.35
+    ]
+   }
+  },
+  {
+   "day": "nov20",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 12,
+    "carry": 12.077,
+    "total": 22.183,
+    "tsd": 1.919,
+    "csd": 1.651,
+    "ll": 0.005,
+    "osd": 0.262
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov20",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 23.547,
+    "total": 33.686,
+    "tsd": 3.141,
+    "csd": 3.624,
+    "ll": -0.191,
+    "osd": 0.744
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov20",
+   "group": "54° S",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 15.016,
+    "total": 25.986,
+    "tsd": 1.995,
+    "csd": 1.959,
+    "ll": 0.502,
+    "osd": 0.28
+   },
+   "fixtureDiffs": {
+    "total": [
+     25.986,
+     26.0
+    ]
+   }
+  },
+  {
+   "day": "nov20",
+   "group": "54° L",
+   "fixture": true,
+   "table": {
+    "n": 4,
+    "carry": 25.505,
+    "total": 36.867,
+    "tsd": 1.08,
+    "csd": 1.42,
+    "ll": 0.015,
+    "osd": 0.84
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov20",
+   "group": "54° P",
+   "fixture": true,
+   "table": {
+    "n": 7,
+    "carry": 32.941,
+    "total": 43.477,
+    "tsd": 5.666,
+    "csd": 5.712,
+    "ll": 0.236,
+    "osd": 1.144
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov20",
+   "group": "54° Q",
+   "fixture": true,
+   "table": {
+    "n": 12,
+    "carry": 63.792,
+    "total": 71.928,
+    "tsd": 7.946,
+    "csd": 9.591,
+    "ll": 4.344,
+    "osd": 2.975
+   },
+   "fixtureDiffs": {
+    "total": [
+     71.928,
+     71.95
+    ]
+   }
+  },
+  {
+   "day": "nov22",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 10.499,
+    "total": 20.243,
+    "tsd": 2.918,
+    "csd": 2.354,
+    "ll": 0.097,
+    "osd": 0.236
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov22",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 11,
+    "carry": 22.061,
+    "total": 32.291,
+    "tsd": 3.386,
+    "csd": 3.845,
+    "ll": 0.09,
+    "osd": 0.365
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov22",
+   "group": "58° P",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 42.332,
+    "total": 50.707,
+    "tsd": 7.999,
+    "csd": 9.163,
+    "ll": 0.369,
+    "osd": 2.42
+   },
+   "fixtureDiffs": {
+    "total": [
+     50.707,
+     50.72
+    ]
+   }
+  },
+  {
+   "day": "nov23",
+   "group": "54° S",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 10.333,
+    "total": 17.0,
+    "tsd": 1.225,
+    "csd": 1.0,
+    "ll": -0.667,
+    "osd": 0.5
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov23",
+   "group": "54° L",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 19.556,
+    "total": 27.778,
+    "tsd": 5.044,
+    "csd": 4.447,
+    "ll": -0.111,
+    "osd": 0.782
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov23",
+   "group": "54° P",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 50.5,
+    "total": 56.9,
+    "tsd": 6.332,
+    "csd": 8.017,
+    "ll": -1.0,
+    "osd": 6.566
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov24",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 17.3,
+    "total": 27.675,
+    "tsd": 3.582,
+    "csd": 3.424,
+    "ll": -0.243,
+    "osd": 0.534
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov24",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 27.117,
+    "total": 37.003,
+    "tsd": 2.936,
+    "csd": 3.275,
+    "ll": 0.144,
+    "osd": 0.676
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov24",
+   "group": "58° P",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 52.533,
+    "total": 60.428,
+    "tsd": 2.195,
+    "csd": 3.314,
+    "ll": 0.284,
+    "osd": 2.153
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov27",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 14.383,
+    "total": 21.524,
+    "tsd": 1.157,
+    "csd": 0.935,
+    "ll": 0.193,
+    "osd": 0.328
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov27",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 21.825,
+    "total": 27.768,
+    "tsd": 3.762,
+    "csd": 4.881,
+    "ll": 0.52,
+    "osd": 0.707
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov27",
+   "group": "58° P",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 48.871,
+    "total": 50.741,
+    "tsd": 3.235,
+    "csd": 3.082,
+    "ll": 0.955,
+    "osd": 0.58
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec2",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 12.102,
+    "total": 19.559,
+    "tsd": 2.02,
+    "csd": 1.637,
+    "ll": -0.112,
+    "osd": 0.303
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec2",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 21.966,
+    "total": 28.338,
+    "tsd": 2.059,
+    "csd": 2.166,
+    "ll": 0.398,
+    "osd": 0.505
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec2",
+   "group": "58° P",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 52.994,
+    "total": 55.696,
+    "tsd": 4.458,
+    "csd": 4.289,
+    "ll": -1.308,
+    "osd": 2.432
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec6",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 10,
+    "carry": 10.166,
+    "total": 17.26,
+    "tsd": 2.67,
+    "csd": 2.082,
+    "ll": -0.052,
+    "osd": 0.244
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec6",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 18.653,
+    "total": 26.13,
+    "tsd": 1.63,
+    "csd": 1.874,
+    "ll": 0.038,
+    "osd": 0.479
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec6",
+   "group": "58° P",
+   "fixture": true,
+   "table": {
+    "n": 7,
+    "carry": 38.627,
+    "total": 41.751,
+    "tsd": 2.18,
+    "csd": 2.157,
+    "ll": -0.35,
+    "osd": 2.042
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec8",
+   "group": "58° S",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 11.466,
+    "total": 18.827,
+    "tsd": 0.833,
+    "csd": 0.577,
+    "ll": -0.02,
+    "osd": 0.382
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec8",
+   "group": "58° L",
+   "fixture": true,
+   "table": {
+    "n": 12,
+    "carry": 21.925,
+    "total": 28.963,
+    "tsd": 2.713,
+    "csd": 3.422,
+    "ll": -0.386,
+    "osd": 0.703
+   },
+   "fixtureDiffs": {}
+  }
+ ],
+ "appr": [
+  {
+   "day": "nov20",
+   "group": "11w H",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 127.604,
+    "total": 145.24,
+    "tsd": 18.141,
+    "csd": 21.73,
+    "ll": 7.82,
+    "osd": 16.438
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov20",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 6,
+    "carry": 163.982,
+    "total": 179.602,
+    "tsd": 13.037,
+    "csd": 18.215,
+    "ll": 11.137,
+    "osd": 8.668
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov22",
+   "group": "11w H",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 150.205,
+    "total": 166.59,
+    "tsd": 7.687,
+    "csd": 8.909,
+    "ll": -12.474,
+    "osd": 14.236
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov22",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 11,
+    "carry": 167.513,
+    "total": 183.77,
+    "tsd": 14.309,
+    "csd": 16.236,
+    "ll": -9.795,
+    "osd": 14.446
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov23",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 23,
+    "carry": 141.435,
+    "total": 151.087,
+    "tsd": 16.09,
+    "csd": 23.706,
+    "ll": 1.435,
+    "osd": 19.052
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov24",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 14,
+    "carry": 157.225,
+    "total": 171.619,
+    "tsd": 18.477,
+    "csd": 20.47,
+    "ll": -3.921,
+    "osd": 15.226
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov26",
+   "group": "8i H",
+   "fixture": true,
+   "table": {
+    "n": 6,
+    "carry": 105.5,
+    "total": 125.167,
+    "tsd": 9.39,
+    "csd": 7.342,
+    "ll": 8.667,
+    "osd": 15.629
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov26",
+   "group": "8i F",
+   "fixture": true,
+   "table": {
+    "n": 11,
+    "carry": 151.182,
+    "total": 160.818,
+    "tsd": 9.516,
+    "csd": 9.948,
+    "ll": 3.727,
+    "osd": 10.364
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov26",
+   "group": "11w H",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 130.778,
+    "total": 137.889,
+    "tsd": 11.72,
+    "csd": 13.544,
+    "ll": -18.778,
+    "osd": 12.498
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov26",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 5,
+    "carry": 174.2,
+    "total": 174.8,
+    "tsd": 13.627,
+    "csd": 12.558,
+    "ll": -8.2,
+    "osd": 13.349
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov30",
+   "group": "8i H",
+   "fixture": true,
+   "table": {
+    "n": 5,
+    "carry": 105.2,
+    "total": 128.4,
+    "tsd": 6.504,
+    "csd": 9.654,
+    "ll": 13.4,
+    "osd": 7.127
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov30",
+   "group": "8i F",
+   "fixture": true,
+   "table": {
+    "n": 12,
+    "carry": 141.917,
+    "total": 155.5,
+    "tsd": 9.625,
+    "csd": 14.613,
+    "ll": 7.25,
+    "osd": 16.299
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov27",
+   "group": "11w H",
+   "fixture": true,
+   "table": {
+    "n": 6,
+    "carry": 141.575,
+    "total": 156.21,
+    "tsd": 20.52,
+    "csd": 23.239,
+    "ll": -5.097,
+    "osd": 17.016
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "nov27",
+   "group": "11w F",
+   "fixture": true,
+   "table": {
+    "n": 9,
+    "carry": 166.354,
+    "total": 178.666,
+    "tsd": 11.331,
+    "csd": 11.106,
+    "ll": 3.807,
+    "osd": 14.559
+   },
+   "fixtureDiffs": {}
+  },
+  {
+   "day": "dec6",
+   "group": "11w H",
+   "fixture": true,
+   "table": {
+    "n": 8,
+    "carry": 118.091,
+    "total": 134.631,
+    "tsd": 18.122,
+    "csd": 17.075,
+    "ll": 3.439,
+    "osd": 12.538
+   },
+   "fixtureDiffs": {}
+  }
+ ]
+}
